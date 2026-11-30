@@ -16,12 +16,12 @@
 #page-room #rm-calbody text{font-family:-apple-system,"Hiragino Sans",sans-serif;text-anchor:middle}
 #page-room #rm-window{left:4%;top:4%;width:44%}
 #page-room #rm-tansu{right:1%;top:37%;width:38%}
-#page-room #rm-bed{left:-5%;top:49%;width:64%}
+#page-room #rm-bed{left:1%;top:49.5%;width:60%}
 #page-room #rm-table{right:2%;top:64%;width:34%}
 #page-room #rm-chibi{left:14%;top:45.5%;width:30%;z-index:5;animation:rmbob 3s ease-in-out infinite}
 @keyframes rmbob{50%{transform:translateY(-1.5%)}}
 #page-room #rm-chibi img{filter:none}
-#page-room .rm-tag{position:absolute;z-index:8;transform:translate(-50%,-100%);background:#fff;border:2px solid #ff9ab8;color:#d6457a;
+#page-room .rm-tag{pointer-events:none;position:absolute;z-index:8;transform:translate(-50%,-100%);background:#fff;border:2px solid #ff9ab8;color:#d6457a;
  font-size:12px;font-weight:700;padding:5px 10px;border-radius:14px;white-space:nowrap;box-shadow:0 3px 8px rgba(214,69,122,.25);
  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 #page-room .rm-tag::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-6px;border:6px solid transparent;border-top-color:#ff9ab8;border-bottom:0}
@@ -67,4 +67,14 @@ body.on-room header.top .logo-wrap{margin:0}
 body.on-room header.top .logo{width:92px;max-width:none;margin:0;filter:drop-shadow(0 2px 5px rgba(180,60,100,.35))}
 #page-room .rm-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);margin:0;padding:6px 14px;background:rgba(255,255,255,.78);border-radius:14px;font-size:11px;line-height:1.6;color:#9a5a72;text-align:center;pointer-events:none;z-index:6;white-space:nowrap}
 #page-room .rm-hint p{margin:0}
-#page-room .rm-credit{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:6;border:0;background:rgba(255,255,255,.78);border-radius:999px;padding:5px 10px;font:inherit;font-size:10px;color:#9a5a72;cursor:pointer}
+
+#page-room .rm-hint{pointer-events:auto;transition:opacity .5s;padding:10px 18px;border-radius:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);box-shadow:0 4px 14px rgba(180,60,100,.2);font-size:12px}
+#page-room .rm-hint.gone{opacity:0;pointer-events:none}
+#page-room .rm-hint .rm-hint-ok{margin-top:6px;font-weight:700;color:#d6457a}
+
+#page-room #rm-omikuji{right:19%;top:34.5%;width:15%;z-index:3}
+#page-room #rm-stamp{right:6%;top:35%;width:13%;z-index:3}
+#page-room #rm-phone{right:8.5%;top:59.8%;width:19%;z-index:3}
+#page-room #rm-post{left:40%;top:70%;width:20%;z-index:3}
+
+#page-room #rm-board{left:3%;top:26%;width:30%;z-index:2}

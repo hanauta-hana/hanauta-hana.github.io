@@ -36,22 +36,18 @@ function say(el,text,ms){
     if(i===td){var o=document.createElementNS(N,'circle');o.setAttribute('cx',cx);o.setAttribute('cy',cy-1.7);o.setAttribute('r',4.6);o.setAttribute('fill','#E87BA0');g.appendChild(o)}
     T(cx,cy,i,5.4,i===td?'#fff':(c===0?'#E5638A':c===6?'#5B9BD5':'#444'),i===td?700:500);
   }
-var cr=document.getElementById('rm-credit');
-if(cr)cr.addEventListener('click',function(){
-  showPage('top');
-  setTimeout(function(){var d=document.querySelector('footer.foot details.credit');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}},200);
-});
 })();
 /* ---- 家具をタップ → 既存のページへ ---- */
+var PL={contact:1,omikuji:1,stamp:1,msg:1};
 function go(act){
   if(act==='sns'){document.getElementById('rm-sns').classList.add('on');return}
-  var map={top:['top',null],week:['top','#week-card'],gallery:['profile','#gallery-card'],profile:['profile',null],contact:['play','[data-seg=contact]']};
+  var map={top:['top',null],week:['top','#week-card'],gallery:['profile','#gallery-card'],profile:['profile',null],contact:['play','[data-seg=contact]'],omikuji:['play','[data-seg=omikuji]'],stamp:['play','[data-seg=stamp]'],msg:['play','[data-seg=msg]'],news:['top','#news-card']};
   var t=map[act]; if(!t) return;
   showPage(t[0]);
-  if(act==='contact'){var b=document.querySelector('[data-seg=contact]');if(b)b.click()}
-  if(t[1]&&act!=='contact'){setTimeout(function(){var e=document.querySelector(t[1]);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},120)}
+  if(PL[act]){var b=document.querySelector(t[1]);if(b)b.click()}
+  if(t[1]&&!PL[act]){setTimeout(function(){var e=document.querySelector(t[1]);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},120)}
 }
-var dest={top:'はなのページ',sns:'外部リンク',week:'今週の配信予定',gallery:'ギャラリー',profile:'プロフィール',contact:'お問い合わせ'};
+var dest={top:'はなのページ',sns:'外部リンク',week:'今週の配信予定',gallery:'ギャラリー',profile:'プロフィール',contact:'お問い合わせ',omikuji:'おみくじ',stamp:'スタンプ',msg:'メッセージ',news:'お知らせ'};
 var armed=null,armTm;
 function disarm(){if(armed){armed.classList.remove('armed');armed=null}clearTimeout(armTm)}
 document.querySelectorAll('#page-room .rm-item[data-act]').forEach(function(b){
@@ -68,7 +64,7 @@ document.getElementById('rm-sns').addEventListener('click',function(e){if(e.targ
 document.getElementById('rm-light').addEventListener('click',function(){
   disarm();
   var n=scene.classList.toggle('night');
-  say(this,n?'おやすみにゃ…':'ぱっ！まぶしいにゃ');
+  say(document.getElementById('rm-chibi'),n?'おやすみにゃ…':'ぱっ！まぶしいにゃ');
 });
 /* ---- 猫のはなちゃん: タップでおしゃべり、つまんで好きな場所へ ---- */
 var lines=['にゃっ！','いらっしゃいにゃ♡','ゆっくりしていってね','なでなでして〜','ごはんまだ〜？'];
@@ -80,13 +76,15 @@ var spot={
  table:['テーブルの上にゃ！','おやつはどこにゃ？','ここでお茶するにゃ♪','おぎょうぎ悪いにゃ？'],
  frame:['はなさんの絵、すてきにゃ','おえかき見てるにゃ','かざってあるにゃ♪'],
  calendar:['今日は何日にゃ？','予定みてるにゃ','カレンダーとにらめっこにゃ'],
+ board:['おしらせ、はってあるにゃ','なにか新しいお知らせあるかにゃ？'],
+ omikuji:['大吉がいいにゃ！','ひいてみるにゃ？'],stamp:['ぽんっ！にゃ','ハンコ、ほしいにゃ'],phone:['もしもしにゃ？','じりりりーんにゃ！'],post:['おてがみ来るかにゃ','ポストにゃ〜'],
  light:['まぶしいにゃ〜','おほしさまみたいにゃ','ぶらぶらするにゃ！']
 };
 var li=0,cb=document.getElementById('rm-chibi');
 try{var sp=JSON.parse(localStorage.getItem('hanaPos')||'null');if(sp){cb.style.left=sp.l+'%';cb.style.top=sp.t+'%'}}catch(e){}
 function placeLine(){
   var c=cb.getBoundingClientRect(),px=c.left+c.width/2,py=c.top+c.height*0.7,hit=null;
-  ['light','calendar','window','frame','tansu','bed','table'].forEach(function(id){
+  ['light','calendar','window','frame','board','omikuji','stamp','phone','post','tansu','bed','table'].forEach(function(id){
     var r=document.getElementById('rm-'+id).getBoundingClientRect();
     if(px>r.left&&px<r.right&&py>r.top&&py<r.bottom)hit=id;
   });
@@ -118,9 +116,18 @@ cb.addEventListener('pointerup',function(){
   }else{say(cb,lines[li++%lines.length])}
 });
 cb.addEventListener('pointercancel',function(){dr=null;cb.classList.remove('drag')});
-var cr=document.getElementById('rm-credit');
-if(cr)cr.addEventListener('click',function(){
-  showPage('top');
-  setTimeout(function(){var d=document.querySelector('footer.foot details.credit');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}},200);
-});
+/* 説明は、はじめの1回だけ(チュートリアル) */
+var hint=document.getElementById('rm-hint');
+if(hint){
+  var seen=false;try{seen=localStorage.getItem('hanaRoomHint')==='1'}catch(e){}
+  if(/[?&]hint=1/.test(location.search))seen=false;
+  if(seen){hint.remove()}
+  else{
+    var closed=false;
+    var closeH=function(){if(closed)return;closed=true;hint.classList.add('gone');try{localStorage.setItem('hanaRoomHint','1')}catch(e){}setTimeout(function(){hint.remove()},600)};
+    hint.addEventListener('click',closeH);
+    scene.addEventListener('pointerdown',closeH,{once:true});
+    setTimeout(closeH,12000);
+  }
+}
 })();
