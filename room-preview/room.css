@@ -188,3 +188,8 @@ body.on-room header.top .logo{width:118px;max-width:none;margin:0;filter:drop-sh
 /* 空の色(昼は水色〜ピンク、夜はゆめかわの夕暮れ) 水玉なし */
 #page-room .rm-scene{background:linear-gradient(180deg,#9fd8f6 0%,#c4e6fb 26%,#e9ecfb 50%,#fbdbea 78%,#ffd3e3 100%)}
 #page-room .rm-scene.night{background:linear-gradient(180deg,#6d4a97 0%,#9a5a9e 28%,#c0689a 55%,#b5587f 100%)}
+/* 下のほうだけ水玉(上に向かってすっと消える) */
+#page-room .rm-scene::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,255,255,.75) 0 5px,transparent 6px) 0 0/44px 44px,radial-gradient(circle,rgba(247,170,198,.4) 0 4px,transparent 5px) 22px 22px/44px 44px;
+ -webkit-mask-image:linear-gradient(180deg,transparent 52%,#000 88%);mask-image:linear-gradient(180deg,transparent 52%,#000 88%)}
+#page-room .rm-scene.night::before{background:radial-gradient(circle,rgba(255,225,238,.35) 0 5px,transparent 6px) 0 0/44px 44px,radial-gradient(circle,rgba(255,150,190,.3) 0 4px,transparent 5px) 22px 22px/44px 44px}
