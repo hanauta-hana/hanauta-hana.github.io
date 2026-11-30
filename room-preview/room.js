@@ -8,7 +8,14 @@ function say(el,text,ms){
   var cx=r.left-s.left+r.width/2,half=tag.offsetWidth/2+8;
   cx=Math.max(half,Math.min(s.width-half,cx));
   tag.style.left=cx+'px';
-  tag.style.top=(r.top-s.top+r.height*0.12)+'px';
+  var ty=r.top-s.top+r.height*0.12;
+  var lg=document.querySelector('header.top .logo');
+  if(lg){
+    var L=lg.getBoundingClientRect(),tw=tag.offsetWidth,th=tag.offsetHeight;
+    if(s.left+cx-tw/2<L.right+8){var mt=L.bottom-s.top+th+16;if(ty<mt)ty=mt}
+  }
+  var th2=tag.offsetHeight+14;if(ty<th2)ty=th2;
+  tag.style.top=ty+'px';
   tag.classList.remove('show');void tag.offsetWidth;tag.classList.add('show');
   clearTimeout(tm);tm=setTimeout(function(){tag.classList.remove('show')},ms||1800);
   el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
