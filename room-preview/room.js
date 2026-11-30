@@ -2,6 +2,8 @@
 (function(){
 var scene=document.getElementById('rm-scene'); if(!scene) return;
 var tag=document.getElementById('rm-tag'),tm;
+function setVh(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;document.documentElement.style.setProperty('--rmvh',Math.round(h)+'px')}
+setVh();window.addEventListener('resize',setVh);window.addEventListener('orientationchange',setVh);if(window.visualViewport)window.visualViewport.addEventListener('resize',setVh);
 function say(el,text,ms){
   var s=scene.getBoundingClientRect(),r=el.getBoundingClientRect();
   tag.textContent=text;

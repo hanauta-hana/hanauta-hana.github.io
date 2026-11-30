@@ -112,3 +112,9 @@ body.on-room header.top .logo{width:92px;max-width:none;margin:0;filter:drop-sha
 #page-room .rm-info b{font-size:15px;color:#d6457a}
 #page-room .rm-info.on{border-color:#ff9ab8;box-shadow:0 4px 18px rgba(255,127,166,.45)}
 #page-room .rm-info.on span{color:#7a4a60}
+
+/* iPhoneのツールバーで下が切れないよう、見えている高さに合わせる */
+#page-room.active{inset:auto;top:0;left:0;right:0;height:var(--rmvh,100dvh)}
+#page-room .rm-scene{top:0;bottom:auto;height:var(--rmvh,100dvh)}
+#page-room .rm-info{bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
+#page-room .rm-hint{bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
