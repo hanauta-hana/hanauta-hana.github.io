@@ -218,3 +218,18 @@ body.on-room .rm-menubtn-fix{display:none}
 #rm-go .btn.ghost::before,#rm-play .btn.ghost::before,#rm-sns .btn.ghost::before,#rm-menu .btn.ghost::before{display:none}
 #rm-go .btn.ghost:active,#rm-play .btn.ghost:active,#rm-sns .btn.ghost:active,#rm-menu .btn.ghost:active{box-shadow:0 1px 0 #9fdcca,inset 0 2px 0 #fff}
 #rm-go .rm-box,#rm-play .rm-box,#rm-sns .rm-box,#rm-menu .rm-box{gap:13px;background:linear-gradient(180deg,#fff 0%,#fff6fa 100%);border:3px solid #fcd5e3}
+
+/* 全ページ共通 */
+body .btn{position:relative;overflow:hidden;border:2px solid #fff;padding:13px 18px;background:linear-gradient(180deg,#ffc6dc 0%,#f58db4 55%,#ea74a2 100%);color:#fff;text-shadow:0 1px 1px rgba(170,40,90,.45);box-shadow:0 5px 0 #cf5e8d,0 8px 14px rgba(200,70,120,.35),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 6px rgba(200,60,110,.25)}
+body .btn::before{content:"";position:absolute;left:12px;right:12px;top:3px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0));pointer-events:none}
+body .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #cf5e8d,0 2px 6px rgba(200,70,120,.3),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 4px rgba(200,60,110,.25)}
+body .btn.ghost{background:linear-gradient(180deg,#fff 0%,#e9faf4 100%);border:2px solid #9fdcca;color:#3f9a85;text-shadow:none;box-shadow:0 4px 0 #9fdcca,0 7px 12px rgba(80,170,150,.22),inset 0 2px 0 #fff}
+body .btn.ghost::before{display:none}
+body .btn.ghost:active{box-shadow:0 1px 0 #9fdcca,inset 0 2px 0 #fff}
+
+body .btn{display:block;width:100%;box-sizing:border-box}
+
+/* ぷっくり：チップ・タブ・更新ボタン */
+body .chip,body .seg-btn,body .refresh-btn{background:linear-gradient(180deg,#fff 0%,#ffeef5 100%);border:2px solid #fff;box-shadow:0 3px 0 #f6bfd5,0 5px 9px rgba(200,70,120,.18),inset 0 2px 0 #fff;color:#c2487a}
+body .chip.on,body .seg-btn.on{background:linear-gradient(180deg,#ffc6dc 0%,#f58db4 60%,#ea74a2 100%);border-color:#fff;color:#fff;text-shadow:0 1px 1px rgba(170,40,90,.4);box-shadow:0 3px 0 #cf5e8d,0 5px 9px rgba(200,70,120,.3),inset 0 2px 0 rgba(255,255,255,.6)}
+body .chip:active,body .seg-btn:active,body .refresh-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #f6bfd5}
