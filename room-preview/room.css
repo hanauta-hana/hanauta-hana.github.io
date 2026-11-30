@@ -73,8 +73,8 @@ body.on-room header.top .logo{width:92px;max-width:none;margin:0;filter:drop-sha
 #page-room .rm-hint .rm-hint-ok{margin-top:6px;font-weight:700;color:#d6457a}
 
 #page-room #rm-omikuji{right:19%;top:41.2%;width:15%;z-index:3}
-#page-room #rm-stamp{right:6%;top:41.8%;width:13%;z-index:3}
-#page-room #rm-phone{right:8.5%;top:59.8%;width:19%;z-index:3}
-#page-room #rm-post{left:46%;top:53.5%;width:15%;z-index:3}
+#page-room #rm-stamp{right:3%;top:41.5%;width:17%;z-index:3}
+#page-room #rm-phone{right:3.5%;top:59.8%;width:19%;z-index:3}
+#page-room #rm-letter{right:23%;top:62.4%;width:10.5%;z-index:3}
 
 #page-room #rm-board{left:5%;top:30%;width:30%;z-index:2}
