@@ -47,7 +47,7 @@ function disarm(){if(armed){armed.classList.remove('armed');armed=null;infoOff()
 document.querySelectorAll('#page-room .rm-item[data-act]').forEach(function(b){
   b.addEventListener('click',function(){
     var a=b.dataset.act;
-    if(armed===b){disarm();tag.classList.remove('show');openGo(a);return}
+    if(armed===b){var zk=b.id.replace('rm-','');disarm();tag.classList.remove('show');if(window.RM3D&&RM3D.zoomTo)RM3D.zoomTo(zk);setTimeout(function(){openGo(a)},380);return}
     disarm();armed=b;b.classList.add('armed');
     info(dest[a]+'へ行く？',(desc[a]||'')+'\nもう1回タップでメニューがひらくよ');
     armTm=setTimeout(disarm,3200);
@@ -75,6 +75,12 @@ function bandItems(){
 function bandShow(){var a=bandItems();if(!a.length){band.style.visibility='hidden';return}band.style.visibility='';var it=a[bandI++%a.length];if(a.length<2&&bandT.textContent===it.t)return;band.classList.add('swap');setTimeout(function(){band.querySelector('em').textContent=it.l;bandT.textContent=it.t;bandAct=it.k;band.classList.remove('swap')},180)}
 band.addEventListener('click',function(){disarm();go(bandAct)});
 setTimeout(bandShow,600);setInterval(bandShow,4500);
+/* ---- 拡大から戻る: 選択画面が全部閉じたら部屋全体に戻す ---- */
+var zms=['rm-go','rm-play','rm-sns'].map(function(i){return document.getElementById(i)});
+var zmo=new MutationObserver(function(){if(!zms.some(function(m){return m.classList.contains('on')})&&window.RM3D&&RM3D.zoomOut)RM3D.zoomOut()});
+zms.forEach(function(m){zmo.observe(m,{attributes:true,attributeFilter:['class']})});
+/* ---- 時間で昼夜を自動で切り替え(18時〜6時は夜) ---- */
+(function(){var h=new Date().getHours();if(h>=18||h<6)scene.classList.add('night')})();
 /* ---- 電気のオンオフ ---- */
 document.getElementById('rm-light').addEventListener('click',function(){
   disarm();

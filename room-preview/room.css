@@ -173,3 +173,7 @@ body.on-room header.top .logo{width:92px;max-width:none;margin:0;filter:drop-sha
 /* タップはキャンバスの光線判定で行う(四角い当たり判定は使わない) */
 #page-room .rm-item:not(#rm-chibi){pointer-events:none}
 #page-room .rm-info span{white-space:pre-line}
+
+/* 拡大中: 選択画面を下に出して、拡大した家具が見えるようにする */
+#rm-scene.zoomed #rm-chibi,#rm-scene.zoomed .rm-item::after{opacity:0!important;transition:opacity .2s}
+#rm-go,#rm-play,#rm-sns{align-items:flex-end!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px)!important;background:rgba(120,50,80,.14)!important}
