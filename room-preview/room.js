@@ -34,12 +34,12 @@ function go(act){
   if(t[1]&&!PL[act]){setTimeout(function(){var e=document.querySelector(t[1]);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},120)}
 }
 var dest={top:'はなのページ',sns:'外部リンク',play:'あそぶ',week:'今週の配信予定',gallery:'ギャラリー',profile:'プロフィール',contact:'お問い合わせ',omikuji:'おみくじ',stamp:'スタンプ',msg:'メッセージ',news:'お知らせ'};
-var desc={top:'はなちゃんのトップページ。立ち絵が見られるよ',sns:'配信やSNSなど、外のリンクがまとまっているよ',play:'おみくじ・スタンプ・メッセージで遊べるよ',week:'今週の配信予定をチェックできるよ',gallery:'イラストやギャラリーを見られるよ',profile:'はなちゃんのプロフィールだよ',contact:'お仕事やご連絡はこちらから',news:'最新のお知らせを見られるよ'};
+var desc={top:'はなのトップページ。立ち絵が見られるよ',sns:'配信やSNSなど、外のリンクがまとまっているよ',play:'おみくじ・スタンプ・メッセージで遊べるよ',week:'今週の配信予定をチェックできるよ',gallery:'イラストやギャラリーを見られるよ',profile:'はなのプロフィールだよ',contact:'お仕事やご連絡はこちらから',news:'最新のお知らせを見られるよ'};
 var infoT=document.getElementById('rm-info-t'),infoD=document.getElementById('rm-info-d'),infoEl=document.getElementById('rm-info'),infoTm;
 function info(t,d){infoT.textContent=t;infoD.textContent=d;infoEl.classList.add('on')}
 function infoOff(){infoEl.classList.remove('on');infoT.textContent='お部屋をさんぽしてね';infoD.textContent='家具をタップすると、名前と行き先が出るよ'}
 var goM=document.getElementById('rm-go'),goB=document.getElementById('rm-go-b'),goT=document.getElementById('rm-go-t'),goAct=null;
-var goLab={top:['はなちゃんのページ','はなちゃんのページを見る'],news:['お知らせ','お知らせを見る'],week:['今週の配信予定','配信予定を見る'],gallery:['ギャラリー','ギャラリーを見る'],profile:['プロフィール','プロフィールを見る'],contact:['お問い合わせ','お問い合わせをひらく']};
+var goLab={top:['はなのページ','はなのページを見る'],news:['お知らせ','お知らせを見る'],week:['今週の配信予定','配信予定を見る'],gallery:['ギャラリー','ギャラリーを見る'],profile:['プロフィール','プロフィールを見る'],contact:['お問い合わせ','お問い合わせをひらく']};
 function openGo(a){if(!goLab[a]){go(a);return}goAct=a;goT.textContent=goLab[a][0];goB.textContent=goLab[a][1];goM.classList.add('on')}
 goM.addEventListener('click',function(e){if(e.target===goM||e.target.classList.contains('x')){goM.classList.remove('on');return}if(e.target===goB){goM.classList.remove('on');go(goAct)}});
 var armed=null,armTm;
@@ -58,9 +58,8 @@ pm.addEventListener('click',function(e){if(e.target===pm||e.target.classList.con
 document.getElementById('rm-sns').addEventListener('click',function(e){if(e.target===this||e.target.classList.contains('x'))this.classList.remove('on')});
 /* ---- 案内ラベル: 最初だけ表示、背景タップでまた表示 ---- */
 var labTm;function showLabels(ms){scene.classList.add('showlab');clearTimeout(labTm);labTm=setTimeout(function(){scene.classList.remove('showlab')},ms||5000)}
-showLabels(6000);
-var cvs=document.getElementById('rm-canvas');if(cvs)cvs.addEventListener('click',function(){showLabels(5000)});
-document.getElementById('page-room').addEventListener('click',function(e){if(e.target===scene)showLabels(5000)});
+var cvs=document.getElementById('rm-canvas');
+
 /* ---- メニュー(右上)と情報の帯 ---- */
 var mn=document.getElementById('rm-menu');
 document.getElementById('rm-menubtn').addEventListener('click',function(){disarm();mn.classList.add('on')});
@@ -82,7 +81,7 @@ document.getElementById('rm-light').addEventListener('click',function(){
   var n=scene.classList.toggle('night');
   say(document.getElementById('rm-chibi'),n?'おやすみにゃ…':'ぱっ！まぶしいにゃ');
 });
-/* ---- 猫のはなちゃん: タップでおしゃべり、つまんで好きな場所へ ---- */
+/* ---- 猫のはな: タップでおしゃべり、つまんで好きな場所へ ---- */
 var lines=['にゃっ！','いらっしゃいにゃ♡','ゆっくりしていってね','なでなでして〜','ごはんまだ〜？'];
 var places=['ここがいいにゃ♡','ここ落ち着くにゃ〜','ふかふかにゃ♡','おひっこしにゃ！','いい眺めにゃ','ここでお昼寝するにゃ','あったかいにゃ〜','とうちゃくにゃ！','ここ、ひみつ基地にゃ','見つけたにゃ♪','たかいたかいにゃ〜','ここでまってるにゃ','ごろごろにゃ♡','特等席にゃ！'];
 var spot={
