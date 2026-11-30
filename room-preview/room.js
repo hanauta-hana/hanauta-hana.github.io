@@ -67,6 +67,7 @@ var cvs=document.getElementById('rm-canvas');
 /* ---- メニュー(右上)と情報の帯 ---- */
 var mn=document.getElementById('rm-menu');
 document.getElementById('rm-menubtn').addEventListener('click',function(){disarm();mn.classList.add('on')});
+document.getElementById('rm-menubtn2').addEventListener('click',function(){mn.classList.add('on')});
 mn.addEventListener('click',function(e){if(e.target===mn||e.target.classList.contains('x')){mn.classList.remove('on');return}var g=e.target.closest('[data-go]');if(g){mn.classList.remove('on');go(g.dataset.go)}});
 var band=document.getElementById('rm-band'),bandT=document.getElementById('rm-band-t'),bandI=0,bandAct='news';
 function bandItems(){
