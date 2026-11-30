@@ -34,7 +34,7 @@ function go(act){
   if(PL[act]){var b=document.querySelector(t[1]);if(b)b.click()}
   if(t[1]&&!PL[act]){setTimeout(function(){var e=document.querySelector(t[1]);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},120)}
 }
-var fname={post:'郵便受け',window:'窓',calendar:'カレンダー',frame:'ポスター',light:'ランプ',tansu:'本棚',bed:'ベッド',phone:'机',board:'掲示板',yarn:'毛糸玉'};
+var fname={post:'郵便受け',window:'窓',calendar:'カレンダー',frame:'ポスター',light:'ランプ',tansu:'本棚',bed:'ベッド',phone:'パソコン',board:'掲示板',yarn:'毛糸玉'};
 var dest={sleep:'おやすみ',post:'メッセージ',top:'立ち絵',sns:'外部リンク',play:'あそぶ',week:'今週の配信予定',gallery:'ギャラリー',profile:'プロフィール',contact:'お問い合わせ',omikuji:'おみくじ',stamp:'スタンプ',msg:'メッセージ',news:'お知らせ'};
 var desc={sleep:'お部屋を夜にしたり、昼にもどしたりできるよ',post:'メッセージとお問い合わせを送れるよ',top:'はなの立ち絵をじっくり見られるよ',sns:'配信やSNSなど、外のリンクがまとまっているよ',play:'おみくじ・スタンプ・メッセージで遊べるよ',week:'今週の配信予定をチェックできるよ',gallery:'イラストやギャラリーを見られるよ',profile:'はなのプロフィールだよ',contact:'お仕事やご連絡はこちらから',news:'最新のお知らせを見られるよ'};
 var infoT=document.getElementById('rm-info-t'),infoD=document.getElementById('rm-info-d'),infoEl=document.getElementById('rm-info'),infoTm;
