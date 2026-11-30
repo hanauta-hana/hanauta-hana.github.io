@@ -1,0 +1,249 @@
+#page-room .rm-scene{position:relative;width:min(100vw,440px);aspect-ratio:3/4;overflow:hidden;border-radius:18px;box-shadow:0 8px 30px rgba(220,110,150,.25);
+ background:#ffe3ec}
+#page-room .rm-wall{position:absolute;left:0;right:0;top:0;height:60%;background:#ffdbe6}
+#page-room .rm-rail{position:absolute;left:0;right:0;top:58.4%;height:2.2%;background:#fff;box-shadow:0 2px 0 #f6b9cb}
+#page-room .rm-floor{position:absolute;left:0;right:0;top:60.6%;bottom:0;background:#f7d3bd}
+#page-room .rm-floorimg{position:absolute;left:-6.7%;top:48.8%;width:112.8%;height:62.5%;z-index:1;pointer-events:none}
+#page-room .rm-item{z-index:2;position:absolute;border:0;background:none;padding:0;cursor:pointer;transition:transform .15s}
+#page-room .rm-item img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(180,80,110,.18))}
+#page-room .rm-item:active{transform:scale(.95)}
+#page-room .rm-item.pop{animation:rmpop .5s}
+@keyframes rmpop{30%{transform:scale(1.07) rotate(-1.5deg)}60%{transform:scale(.98) rotate(1deg)}}
+#page-room #rm-light{left:38%;top:-3%;width:24%;transform-origin:50% 0;animation:rmsway 5s ease-in-out infinite}
+@keyframes rmsway{50%{transform:rotate(2.2deg)}0%,100%{transform:rotate(-2.2deg)}}
+#page-room #rm-calendar{left:66%;top:5%;width:27%}
+#page-room #rm-calsvg{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 3px rgba(180,80,110,.25))}
+#page-room #rm-calbody text{font-family:-apple-system,"Hiragino Sans",sans-serif;text-anchor:middle}
+#page-room #rm-window{left:4%;top:4%;width:44%}
+#page-room #rm-tansu{right:1%;top:43.5%;width:38%}
+#page-room #rm-bed{left:1%;top:49.5%;width:60%}
+#page-room #rm-table{right:2%;top:64%;width:34%}
+#page-room #rm-chibi{left:14%;top:45.5%;width:30%;z-index:5;animation:rmbob 3s ease-in-out infinite}
+@keyframes rmbob{50%{transform:translateY(-1.5%)}}
+#page-room #rm-chibi img{filter:none}
+#page-room .rm-tag{pointer-events:none;position:absolute;z-index:8;transform:translate(-50%,-100%);background:#fff;border:2px solid #ff9ab8;color:#d6457a;
+ font-size:12px;font-weight:700;padding:5px 10px;border-radius:14px;white-space:nowrap;box-shadow:0 3px 8px rgba(214,69,122,.25);
+ opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#page-room .rm-tag::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-6px;border:6px solid transparent;border-top-color:#ff9ab8;border-bottom:0}
+#page-room .rm-tag.show{opacity:1;transform:translate(-50%,-108%)}
+#page-room #rm-dark{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .5s ease;
+ background:radial-gradient(ellipse 55% 38% at 50% 14%,rgba(255,225,170,.0),rgba(20,16,60,.0) 0%),rgba(28,22,70,.62);mix-blend-mode:multiply}
+#page-room #rm-scene.night #rm-dark{opacity:1}
+#page-room #rm-light{z-index:6}
+#page-room #rm-scene.night #rm-light img{filter:brightness(.55) saturate(.7)}
+#page-room #rm-chibi{z-index:7}
+#page-room #rm-chibi{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#page-room #rm-chibi.drag{cursor:grabbing;animation:none;transform:scale(1.06) translateY(-2%);filter:drop-shadow(0 6px 6px rgba(150,60,90,.3));transition:transform .15s}
+#page-room #rm-chibi img{-webkit-user-drag:none;pointer-events:none}
+#page-room .rm-scene{width:100%;max-width:440px;margin:0 auto}
+#page-room .rm-hint{text-align:center;font-size:12px;line-height:1.7;color:#9a7a89;margin:10px 0 4px}
+#page-room .rm-back{display:inline-block;margin:2px 0 8px;font-weight:700;font-size:13px;color:#d6457a;background:rgba(255,255,255,.8);border:2px solid #fcd5e3;border-radius:999px;padding:6px 14px;cursor:pointer;font-family:inherit}
+#rm-sns{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(120,50,80,.35)}
+#rm-sns.on{display:flex}
+#rm-sns h3{margin:0 0 10px;text-align:center;font-size:15px;color:#d6457a}
+
+#page-room .rm-frame-dummy{}
+#page-room #rm-frame{left:50%;top:23%;width:15.5%;z-index:2}
+#page-room #rm-frame svg{width:100%;display:block;filter:drop-shadow(0 3px 2px rgba(180,80,110,.2))}
+body.on-room .tabbar{display:none}
+
+#rm-sns .rm-box{width:min(340px,100%);box-sizing:border-box;background:#fff;border-radius:22px;padding:20px 18px 18px;box-shadow:0 10px 30px rgba(180,60,100,.3);display:flex;flex-direction:column;gap:10px}
+#rm-sns h3{margin:0 0 4px;text-align:center;font-size:16px;color:#d6457a;font-family:inherit}
+#rm-sns .btn{width:100%;box-sizing:border-box;margin:0;font:inherit;font-weight:700;font-size:15px;line-height:1.4;cursor:pointer}
+#rm-sns .btn.big{font-size:16px}
+#rm-sns .btn .ei{display:inline-block;vertical-align:-3px;margin-right:4px}
+
+#page-room .rm-item.armed{animation:rmarm .9s ease-in-out infinite}
+@keyframes rmarm{50%{transform:scale(1.05)}}
+#page-room .rm-item.armed img,#page-room .rm-item.armed svg{filter:drop-shadow(0 0 6px #ff7fa6) drop-shadow(0 0 2px #fff)}
+
+/* ---- お部屋を画面いっぱいにする ---- */
+body.on-room main{padding:0;max-width:none}
+body.on-room footer.foot{visibility:hidden}
+#page-room.active{position:fixed;inset:0;z-index:2;display:block;animation:none}
+#page-room .rm-scene{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,480px);max-width:none;height:auto;aspect-ratio:auto;margin:0;transform:translateX(-50%);border-radius:0;box-shadow:0 0 40px rgba(220,110,150,.25)}
+body.on-room header.top{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(env(safe-area-inset-left,0px) + 20px);right:auto;z-index:20;margin:0!important;padding:0!important;width:auto!important;text-align:left}
+body.on-room header.top .logo-wrap{margin:0}
+body.on-room header.top .logo{width:118px;max-width:none;margin:0;filter:drop-shadow(0 2px 5px rgba(180,60,100,.35))}
+#page-room .rm-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);margin:0;padding:6px 14px;background:rgba(255,255,255,.78);border-radius:14px;font-size:11px;line-height:1.6;color:#9a5a72;text-align:center;pointer-events:none;z-index:6;white-space:nowrap}
+#page-room .rm-hint p{margin:0}
+
+#page-room .rm-hint{pointer-events:auto;transition:opacity .5s;padding:10px 18px;border-radius:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);box-shadow:0 4px 14px rgba(180,60,100,.2);font-size:12px}
+#page-room .rm-hint.gone{opacity:0;pointer-events:none}
+#page-room .rm-hint .rm-hint-ok{margin-top:6px;font-weight:700;color:#d6457a}
+
+#page-room #rm-phone{right:3.5%;top:59.8%;width:19%;z-index:3}
+
+#page-room #rm-board{left:5%;top:30%;width:30%;z-index:2}
+
+#rm-play{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(120,50,80,.35)}
+#rm-play.on{display:flex}
+#rm-play h3{margin:0 0 10px;text-align:center;font-size:15px;color:#d6457a}
+#rm-play .rm-box{width:min(340px,100%);box-sizing:border-box;background:#fff;border-radius:22px;padding:20px 18px 18px;box-shadow:0 10px 30px rgba(180,60,100,.3);display:flex;flex-direction:column;gap:10px}
+#rm-play h3{margin:0 0 4px;text-align:center;font-size:16px;color:#d6457a;font-family:inherit}
+#rm-play .btn{width:100%;box-sizing:border-box;margin:0;font:inherit;font-weight:700;font-size:15px;line-height:1.4;cursor:pointer}
+#rm-play .btn.big{font-size:16px}
+#rm-play .btn .ei{display:inline-block;vertical-align:-3px;margin-right:4px}
+#page-room #rm-yarn{left:12%;top:80%;width:15%;z-index:3}
+
+/* ---- 3Dのお部屋 ---- */
+#page-room .rm-scene{left:0;width:100%;max-width:none;transform:none;box-shadow:none;background:#ffdbe6;overflow:hidden}
+#rm-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+#page-room .rm-item{background:transparent;-webkit-tap-highlight-color:transparent;border-radius:14px;animation:none;transform:none}
+#page-room #rm-light{animation:none;transform:none}
+#page-room .rm-item:active{transform:none}
+#page-room .rm-item.pop{animation:none}
+#page-room .rm-item.armed{animation:none;}
+@keyframes rmglow{50%{}}
+#page-room #rm-chibi{z-index:10;position:absolute;left:0;top:0;width:30%;animation:none}
+#page-room #rm-chibi img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(150,60,90,.25))}
+#page-room #rm-chibi.drag{transform:translateY(-3%)}
+#page-room .rm-tag{z-index:12}
+
+/* 背景: 水玉+やわらかいグラデ */
+#page-room .rm-scene{background:
+ radial-gradient(circle at 50% 46%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),
+ radial-gradient(circle,rgba(255,255,255,.7) 0 5px,transparent 6px) 0 0/44px 44px,
+ radial-gradient(circle,rgba(247,170,198,.35) 0 4px,transparent 5px) 22px 22px/44px 44px,
+ linear-gradient(180deg,#ffd0e0,#ffe6ef 45%,#ffd5e3)}
+/* 下の説明パネル */
+#page-room .rm-info{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:min(88%,380px);box-sizing:border-box;z-index:6;
+ background:rgba(255,255,255,.88);border:2px solid #fcd5e3;border-radius:18px;padding:10px 16px;text-align:center;color:#9a5a72;font-size:12px;line-height:1.6;box-shadow:0 4px 14px rgba(180,60,100,.15);display:flex;flex-direction:column;gap:2px;pointer-events:none}
+#page-room .rm-info b{font-size:15px;color:#d6457a}
+#page-room .rm-info.on{border-color:#ff9ab8;box-shadow:0 4px 18px rgba(255,127,166,.45)}
+#page-room .rm-info.on span{color:#7a4a60}
+
+/* iPhoneのツールバーで下が切れないよう、見えている高さに合わせる */
+#page-room.active{inset:auto;top:0;left:0;right:0;height:var(--rmvh,100dvh)}
+#page-room .rm-scene{top:0;bottom:auto;height:var(--rmvh,100dvh)}
+#page-room .rm-info{bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
+#page-room .rm-hint{bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
+
+#rm-menu{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(120,50,80,.35)}
+#rm-menu.on{display:flex}
+#rm-menu .rm-box{width:min(340px,100%);max-height:88vh;overflow:auto;box-sizing:border-box;background:#fff;border-radius:22px;padding:18px;box-shadow:0 10px 30px rgba(180,60,100,.3);display:flex;flex-direction:column;gap:8px}
+#rm-menu h3{margin:0 0 2px;text-align:center;font-size:16px;color:#d6457a}
+#rm-menu .btn{width:100%;box-sizing:border-box;margin:0;font:inherit;font-weight:700;font-size:15px;line-height:1.4;cursor:pointer}
+/* 右上メニュー */
+#page-room .rm-menubtn{position:absolute;z-index:12;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;width:44px;height:44px;border-radius:50%;border:2px solid #fcd5e3;background:rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(180,60,100,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#page-room .rm-menubtn i{display:block;width:18px;height:2.5px;border-radius:2px;background:#d6457a}
+/* 情報の帯 */
+#page-room .rm-band{position:absolute;z-index:12;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 72px);width:min(88%,380px);box-sizing:border-box;display:flex;align-items:center;gap:10px;
+ background:rgba(255,255,255,.88);border:2px solid #fcd5e3;border-radius:999px;padding:8px 14px;font:inherit;font-size:12.5px;color:#7a4a60;cursor:pointer;box-shadow:0 3px 10px rgba(180,60,100,.15);text-align:left;transition:opacity .18s}
+#page-room .rm-band em{font-style:normal;flex:none;font-weight:800;font-size:10.5px;letter-spacing:.04em;color:#fff;background:#ff7fa6;border-radius:999px;padding:2px 9px}
+#page-room .rm-band span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page-room .rm-band.swap{opacity:0}
+#page-room #rm-window{z-index:3}
+/* 毛糸玉のラベル */
+#page-room #rm-yarn::after{content:"毛糸玉・あそぶ";position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font-size:11px;font-weight:800;color:#fff;background:#ff7fa6;border-radius:999px;padding:2px 10px;box-shadow:0 2px 6px rgba(214,69,122,.35);pointer-events:none;animation:rmhop 1.6s ease-in-out infinite}
+@keyframes rmhop{50%{transform:translateX(-50%) translateY(-3px)}}
+/* 全部の家具に簡単な案内ラベル */
+#page-room .rm-item[data-lab]::after,#page-room #rm-light::after{content:attr(data-lab);position:absolute;left:50%;top:var(--ly,50%);transform:translate(-50%,-50%);white-space:nowrap;font-size:10.5px;font-weight:800;line-height:1.3;color:#fff;background:#ff7fa6;border-radius:999px;padding:2px 9px;box-shadow:0 2px 6px rgba(214,69,122,.35);pointer-events:none;animation:rmhop2 2.4s ease-in-out infinite}
+@keyframes rmhop2{50%{transform:translate(-50%,calc(-50% - 3px))}}
+#page-room #rm-yarn::after{top:100%;transform:translateX(-50%);animation:rmhop 1.6s ease-in-out infinite}
+#page-room #rm-bed{--ly:70%}
+#page-room #rm-tansu{--ly:75%}
+#page-room #rm-phone{--ly:60%}
+#page-room #rm-light{--ly:115%}
+#page-room #rm-frame{--ly:75%}
+#page-room #rm-board{--ly:60%}
+#page-room #rm-window{--ly:55%}
+#page-room #rm-calendar{--ly:110%}
+#page-room #rm-scene.night .rm-item::after{opacity:.85}
+#page-room #rm-bed{--ly:30%}
+#page-room #rm-phone{--ly:28%}
+#page-room #rm-board{--ly:108%}
+#page-room #rm-frame{--ly:92%}
+#page-room #rm-tansu{--ly:100%}
+#page-room #rm-window{--ly:40%}
+#page-room #rm-board{--ly:78%}#page-room #rm-phone{--ly:42%}
+
+#rm-go{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(120,50,80,.35)}
+#rm-go.on{display:flex}
+#rm-go .rm-box{width:min(340px,100%);box-sizing:border-box;background:#fff;border-radius:22px;padding:20px 18px 18px;box-shadow:0 10px 30px rgba(180,60,100,.3);display:flex;flex-direction:column;gap:10px}
+#rm-go h3{margin:0 0 4px;text-align:center;font-size:16px;color:#d6457a;font-family:inherit}
+#rm-go .btn{width:100%;box-sizing:border-box;margin:0;font:inherit;font-weight:700;font-size:16px;line-height:1.4;cursor:pointer}
+/* 案内ラベルは最初の数秒だけ表示(背景をタップするとまた出る) */
+#page-room .rm-item::after{transition:opacity .6s}
+#page-room #rm-scene:not(.showlab) .rm-item::after{opacity:0!important;animation:none}
+/* 1回目のタップ: その家具の名前ラベルを出す */
+#page-room #rm-scene .rm-item.armed::after{opacity:1!important}
+#page-room #rm-scene .rm-item.armed:not(#rm-yarn)::after{animation:rmhop2 1.2s ease-in-out infinite}
+#page-room #rm-scene #rm-yarn.armed::after{animation:rmhop 1.2s ease-in-out infinite}
+/* タップはキャンバスの光線判定で行う(四角い当たり判定は使わない) */
+#page-room .rm-item:not(#rm-chibi){pointer-events:none}
+#page-room .rm-info span{white-space:pre-line}
+
+/* 拡大中: 選択画面を下に出して、拡大した家具が見えるようにする */
+#rm-scene.zoomed #rm-chibi,#rm-scene.zoomed .rm-item::after{opacity:0!important;transition:opacity .2s}
+#rm-go,#rm-play,#rm-sns{z-index:60!important;align-items:center!important;padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 70px)!important;background:rgba(120,50,80,.14)!important}
+#rm-go .rm-box,#rm-play .rm-box,#rm-sns .rm-box{max-height:calc(100dvh - 120px);overflow:auto}
+#rm-menu{z-index:60}
+
+/* 夜: 濃いめのピンク(紫にしない) */
+#page-room .rm-scene.night{background:
+ radial-gradient(circle at 50% 46%,rgba(255,200,222,.35),rgba(255,200,222,0) 60%),
+ radial-gradient(circle,rgba(255,225,238,.35) 0 5px,transparent 6px) 0 0/44px 44px,
+ radial-gradient(circle,rgba(255,150,190,.3) 0 4px,transparent 5px) 22px 22px/44px 44px,
+ linear-gradient(180deg,#b5587f,#cf7a9f 45%,#b5587f)}
+#page-room #rm-post{--ly:112%}
+/* 空の色(昼は水色〜ピンク、夜はゆめかわの夕暮れ) 水玉なし */
+#page-room .rm-scene{background:linear-gradient(180deg,#9fd8f6 0%,#c4e6fb 26%,#e9ecfb 50%,#fbdbea 78%,#ffd3e3 100%)}
+#page-room .rm-scene.night{background:linear-gradient(180deg,#6d4a97 0%,#9a5a9e 28%,#c0689a 55%,#b5587f 100%)}
+/* 下のほうだけ水玉(上に向かってすっと消える) */
+#page-room .rm-scene::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,255,255,.75) 0 5px,transparent 6px) 0 0/44px 44px,radial-gradient(circle,rgba(247,170,198,.4) 0 4px,transparent 5px) 22px 22px/44px 44px;
+ -webkit-mask-image:linear-gradient(180deg,transparent 52%,#000 88%);mask-image:linear-gradient(180deg,transparent 52%,#000 88%)}
+#page-room .rm-scene.night::before{background:radial-gradient(circle,rgba(255,225,238,.35) 0 5px,transparent 6px) 0 0/44px 44px,radial-gradient(circle,rgba(255,150,190,.3) 0 4px,transparent 5px) 22px 22px/44px 44px}
+/* 郵便受けのラベルは左端で見切れるので、左寄せにする */
+@keyframes rmhop3{50%{transform:translate(0,calc(-50% - 3px))}}
+#page-room #rm-scene #rm-post::after,#page-room #rm-scene #rm-post.armed::after{left:0;transform:translate(0,-50%);animation-name:rmhop3!important}
+
+/* メニューボタン: お部屋以外のページでも右上に出す */
+.rm-menubtn-fix{position:fixed;z-index:25;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;width:44px;height:44px;border-radius:50%;border:2px solid #fcd5e3;background:rgba(255,255,255,.92);box-shadow:0 3px 10px rgba(180,60,100,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rm-menubtn-fix i{display:block;width:18px;height:2.5px;border-radius:2px;background:#d6457a}
+body.on-room .rm-menubtn-fix{display:none}
+
+/* お知らせ帯: 長い文は端までゆっくり流して全文を読めるようにする */
+#page-room .rm-band span{text-overflow:clip}
+#page-room .rm-band span i{font-style:normal;display:inline-block;white-space:nowrap}
+#page-room .rm-band span.mq i{animation:rmmq 3.4s ease-in-out .5s 1 both}
+@keyframes rmmq{from{transform:translateX(0)}to{transform:translateX(var(--mq))}}
+
+/* ぷっくりボタン（選択ウィンドウ・メニュー） */
+#rm-go .btn,#rm-play .btn,#rm-sns .btn,#rm-menu .btn{position:relative;overflow:hidden;border:2px solid #fff;padding:13px 18px;background:linear-gradient(180deg,#ffc6dc 0%,#f58db4 55%,#ea74a2 100%);color:#fff;text-shadow:0 1px 1px rgba(170,40,90,.45);box-shadow:0 5px 0 #cf5e8d,0 8px 14px rgba(200,70,120,.35),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 6px rgba(200,60,110,.25)}
+#rm-go .btn::before,#rm-play .btn::before,#rm-sns .btn::before,#rm-menu .btn::before{content:"";position:absolute;left:12px;right:12px;top:3px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0));pointer-events:none}
+#rm-go .btn:active,#rm-play .btn:active,#rm-sns .btn:active,#rm-menu .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #cf5e8d,0 2px 6px rgba(200,70,120,.3),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 4px rgba(200,60,110,.25)}
+#rm-go .btn.ghost,#rm-play .btn.ghost,#rm-sns .btn.ghost,#rm-menu .btn.ghost{background:linear-gradient(180deg,#fff 0%,#e9faf4 100%);border:2px solid #9fdcca;color:#3f9a85;text-shadow:none;box-shadow:0 4px 0 #9fdcca,0 7px 12px rgba(80,170,150,.22),inset 0 2px 0 #fff}
+#rm-go .btn.ghost::before,#rm-play .btn.ghost::before,#rm-sns .btn.ghost::before,#rm-menu .btn.ghost::before{display:none}
+#rm-go .btn.ghost:active,#rm-play .btn.ghost:active,#rm-sns .btn.ghost:active,#rm-menu .btn.ghost:active{box-shadow:0 1px 0 #9fdcca,inset 0 2px 0 #fff}
+#rm-go .rm-box,#rm-play .rm-box,#rm-sns .rm-box,#rm-menu .rm-box{gap:13px;background:linear-gradient(180deg,#fff 0%,#fff6fa 100%);border:3px solid #fcd5e3}
+
+/* 全ページ共通 */
+body .btn{position:relative;overflow:hidden;border:2px solid #fff;padding:13px 18px;background:linear-gradient(180deg,#ffc6dc 0%,#f58db4 55%,#ea74a2 100%);color:#fff;text-shadow:0 1px 1px rgba(170,40,90,.45);box-shadow:0 5px 0 #cf5e8d,0 8px 14px rgba(200,70,120,.35),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 6px rgba(200,60,110,.25)}
+body .btn::before{content:"";position:absolute;left:12px;right:12px;top:3px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0));pointer-events:none}
+body .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #cf5e8d,0 2px 6px rgba(200,70,120,.3),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 4px rgba(200,60,110,.25)}
+body .btn.ghost{background:linear-gradient(180deg,#fff 0%,#e9faf4 100%);border:2px solid #9fdcca;color:#3f9a85;text-shadow:none;box-shadow:0 4px 0 #9fdcca,0 7px 12px rgba(80,170,150,.22),inset 0 2px 0 #fff}
+body .btn.ghost::before{display:none}
+body .btn.ghost:active{box-shadow:0 1px 0 #9fdcca,inset 0 2px 0 #fff}
+
+body .btn{display:block;width:100%;box-sizing:border-box}
+
+/* ぷっくり：チップ・タブ・更新ボタン */
+body .chip,body .seg-btn,body .refresh-btn{background:linear-gradient(180deg,#fff 0%,#ffeef5 100%);border:2px solid #fff;box-shadow:0 3px 0 #f6bfd5,0 5px 9px rgba(200,70,120,.18),inset 0 2px 0 #fff;color:#c2487a}
+body .chip.on,body .seg-btn.on{background:linear-gradient(180deg,#ffc6dc 0%,#f58db4 60%,#ea74a2 100%);border-color:#fff;color:#fff;text-shadow:0 1px 1px rgba(170,40,90,.4);box-shadow:0 3px 0 #cf5e8d,0 5px 9px rgba(200,70,120,.3),inset 0 2px 0 rgba(255,255,255,.6)}
+body .chip:active,body .seg-btn:active,body .refresh-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #f6bfd5}
+
+/* ページをお部屋の上に重ねる */
+.sheet-back{position:fixed;inset:0;z-index:39;background:rgba(120,50,80,.0);pointer-events:none;transition:background .4s}
+.sheet-back.on{background:rgba(120,50,80,.28);pointer-events:auto}
+.page.sheet-on{display:block!important;position:fixed;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 74px);z-index:40;overflow:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:0 14px calc(env(safe-area-inset-bottom,0px) + 28px);max-width:560px;margin:0 auto;border-radius:28px 28px 0 0;background:linear-gradient(180deg,#fff4f8 0%,#ffe3ee 100%);border:3px solid #fff;border-bottom:0;box-shadow:0 -10px 34px rgba(150,40,90,.35);animation:sheetUp .5s cubic-bezier(.2,.9,.25,1) both}
+.page.sheet-on.sheet-out{animation:sheetDown .32s ease-in both}
+@keyframes sheetUp{from{transform:translateY(105%)}to{transform:none}}
+@keyframes sheetDown{from{transform:none}to{transform:translateY(105%)}}
+.sheet-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;align-items:center;height:48px;margin:0 -14px 6px;background:linear-gradient(180deg,#fff4f8 70%,rgba(255,244,248,0));touch-action:none}
+.sheet-bar i{position:absolute;top:9px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:#f2b6cd}
+.sheet-bar button{position:absolute;right:12px;top:10px;border:2px solid #fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;color:#c2487a;background:linear-gradient(180deg,#fff,#ffeef5);box-shadow:0 3px 0 #f6bfd5,0 5px 9px rgba(200,70,120,.18)}
+.sheet-bar button:active{transform:translateY(2px);box-shadow:0 1px 0 #f6bfd5}
+body.sheet-open{overflow:hidden}
+body.sheet-open .rm-menubtn,body.sheet-open #page-room .rm-menubtn{visibility:hidden}

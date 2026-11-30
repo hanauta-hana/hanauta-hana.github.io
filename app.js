@@ -38,17 +38,18 @@ var store = {
 
 /* ---------- タブ切り替え(URLのハッシュ対応) ---------- */
 function showPage(name,push){
-  if(!$('#page-'+name)) name='top';
-  $$('.page').forEach(function(p){p.classList.toggle('active',p.id==='page-'+name)});document.body.classList.toggle('on-top',name==='top'||name==='profile');
+  if(!$('#page-'+name)) name='room';
+  $$('.page').forEach(function(p){p.classList.toggle('active',p.id==='page-'+name)});document.body.classList.toggle('on-top',name==='top'||name==='profile');document.body.classList.toggle('on-room',name==='room');
   $$('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.page===name)});
   if(push!==false) history.replaceState(null,'','#'+name);
   window.scrollTo({top:0,behavior:'smooth'});
 }
+window.showPage=showPage;
 $$('.tab').forEach(function(t){t.addEventListener('click',function(){showPage(t.dataset.page)})});
-showPage((location.hash||'#top').slice(1),false);
+showPage((location.hash||'#room').slice(1),false);
 // パスワードで入った直後は、トップの一番上から見せる
 window.addEventListener('hana-unlock',function(){
-  showPage('top');
+  showPage('room');
   function up(){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
   up();setTimeout(up,60);setTimeout(up,300);
 });

@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <style>html.locked body>:not(#gate){visibility:hidden}</style>
 <script>/* 自動更新チェック: version.json と違えば読み込み直す */
-window.HANA_V="202611302359";
+window.HANA_V="202612010301";
 (function(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
 if(j&&j.v&&j.v!==window.HANA_V){var k="hana_vr";if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v);
 var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){location.replace(u.toString())};try{fetch(location.pathname,{cache:"reload"}).then(go,go)}catch(e){go()}}}).catch(function(){})}catch(e){}})();
@@ -30,7 +29,7 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
 <meta property="og:image" content="https://hanauta-hana.github.io/img/ogp.png">
 <meta property="og:url" content="https://hanauta-hana.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=202611302359">
+<link rel="stylesheet" href="style.css?v=202612010301"><link rel="stylesheet" href="room.css?v=202612010301">
 </head>
 <body>
 <div class="petals" id="petals" aria-hidden="true"></div>
@@ -55,18 +54,73 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="week-card">
     <h2 class="h"><span class="rb"></span>今週の配信予定</h2>
     <p class="note" id="week-range"></p>
     <ul class="week" id="week"></ul>
     <p class="note small">※急なお休み・変更はXでお知らせします</p>
   </div>
 
-  <div class="card">
+  <div class="card" id="news-card">
     <h2 class="h"><span><img class="ei" src="img/ico-sakura.png" alt=""></span>お知らせ</h2>
     <ul class="news" id="news"></ul>
   </div>
 </section>
+
+<!-- ================= ROOM ================= -->
+<section class="page" id="page-room" aria-label="お部屋">
+  <div class="rm-scene" id="rm-scene">
+ <button class="rm-item" id="rm-window" data-lab="窓・外部リンク" data-act="sns" aria-label="外部リンク"></button>
+ <button class="rm-item" id="rm-calendar" data-lab="カレンダー・配信予定" data-act="week" aria-label="今週の配信予定"></button>
+ <button class="rm-item" id="rm-frame" data-lab="ポスター・立ち絵" data-act="top" aria-label="ポスター（立ち絵）"></button>
+ <button class="rm-item" id="rm-light" data-lab="ランプ・でんき" aria-label="電気"></button>
+ <button class="rm-item" id="rm-tansu" data-lab="本棚・ギャラリー" data-act="gallery" aria-label="ギャラリー"></button>
+ <button class="rm-item" id="rm-bed" data-lab="ベッド・おやすみ" data-act="sleep" aria-label="おやすみ"></button>
+ <button class="rm-item" id="rm-post" data-lab="郵便受け・メッセージ" data-act="post" aria-label="郵便受け"></button>
+ <button class="rm-item" id="rm-yarn" data-act="play" aria-label="あそぶ"></button>
+ <button class="rm-item" id="rm-phone" data-lab="パソコン・プロフィール" data-act="profile" aria-label="プロフィール"></button>
+ <button class="rm-item" id="rm-board" data-lab="掲示板・お知らせ" data-act="news" aria-label="お知らせ"></button>
+ <button class="rm-item" id="rm-chibi"><img src="img/room-chibi.png" alt="はな"></button>
+ <button class="rm-menubtn" id="rm-menubtn" type="button" aria-label="メニュー"><i></i><i></i><i></i></button>
+ <button class="rm-band" id="rm-band" type="button"><em>お知らせ</em><span id="rm-band-t">お知らせを読みこみ中…</span></button>
+ <div class="rm-tag" id="rm-tag"></div>
+ <div class="rm-info" id="rm-info"><b id="rm-info-t">お部屋をさんぽしてね</b><span id="rm-info-d">家具をタップすると、名前と行き先が出るよ</span></div>
+</div>
+  <div class="rm-hint" id="rm-hint"><p>家具をタップすると、行き先が出るよ。</p><p>もう1回タップすると、そのページへ行くよ。</p><p>ねこのはなは、つまんで動かせるよ。</p><p class="rm-hint-ok">タップしてはじめる</p></div>
+</section>
+<div id="rm-go" class="rm-modal" role="dialog" aria-label="行き先"><div class="rm-box">
+  <h3 id="rm-go-t">ページ</h3>
+  <button class="btn big" type="button" id="rm-go-b">ひらく</button>
+  <button class="btn big" type="button" id="rm-go-b2" style="display:none">お問い合わせをひらく</button>
+  <button class="btn ghost x" type="button">とじる</button>
+</div></div>
+<button class="rm-menubtn rm-menubtn-fix" id="rm-menubtn2" type="button" aria-label="メニュー"><i></i><i></i><i></i></button>
+<div id="rm-menu" class="rm-modal" role="dialog" aria-label="メニュー"><div class="rm-box">
+  <h3>メニュー</h3>
+  <button class="btn big" type="button" data-go="top">立ち絵</button>
+  <button class="btn big" type="button" data-go="news">お知らせ</button>
+  <button class="btn big" type="button" data-go="week">今週の配信予定</button>
+  <button class="btn big" type="button" data-go="gallery">ギャラリー</button>
+  <button class="btn big" type="button" data-go="profile">プロフィール</button>
+  <button class="btn big" type="button" data-go="play">あそぶ</button>
+  <button class="btn big" type="button" data-go="contact">お問い合わせ</button>
+  <button class="btn big" type="button" data-go="sns">外部リンク</button>
+  <button class="btn ghost x" type="button">とじる</button>
+</div></div>
+<div id="rm-play" class="rm-modal" role="dialog" aria-label="あそぶ"><div class="rm-box">
+  <h3>あそぶ</h3>
+  <button class="btn big" type="button" data-go="omikuji">おみくじをひく</button>
+  <button class="btn big" type="button" data-go="stamp">スタンプをあつめる</button>
+  <button class="btn big" type="button" data-go="msg">メッセージをおくる</button>
+  <button class="btn ghost x" type="button">とじる</button>
+</div></div>
+<div id="rm-sns" role="dialog" aria-label="外部リンク"><div class="rm-box">
+  <h3>外部リンク</h3>
+  <a class="btn big" href="https://www.mirrativ.com/user/155617998" target="_blank" rel="noopener"><img class="ei" src="img/ico-sakura.png" alt=""> Mirrativで配信を見る</a>
+  <a class="btn ghost" href="https://x.com/hana_game0705" target="_blank" rel="noopener">𝕏 はなのXをみる</a>
+  <a class="btn ghost" href="https://gi-pt.com/main/wishlist/fan-view/3a1c81b3-83ed-ddc0-2f38-d302c37a3aaa" target="_blank" rel="noopener">ほしいものリスト</a>
+  <button class="btn ghost x" type="button">とじる</button>
+</div></div>
 
 <!-- ================= PROFILE ================= -->
 <section class="page" id="page-profile" aria-label="プロフィール">
@@ -186,7 +240,7 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
   <details class="credit">
     <summary>クレジット</summary>
     <dl>
-      <dt>素材</dt><dd><a href="https://tsukatte.com/" target="_blank" rel="noopener">ツカッテ</a>（リボン・花びら・ハート・月・スタンプの花と桜の木）<br><a href="https://illustimage.com/" target="_blank" rel="noopener">イラストイメージ</a>（桜・ふきだし）<br><a href="https://free-icons.net/" target="_blank" rel="noopener">フリーアイコンズ</a>（ホーム・封筒・ゲーム機）</dd>
+      <dt>素材</dt><dd><a href="https://tsukatte.com/" target="_blank" rel="noopener">ツカッテ</a>（リボン・花びら・ハート・月・スタンプの花と桜の木・お部屋の毛糸玉）<br><a href="https://illustimage.com/" target="_blank" rel="noopener">イラストイメージ</a>（桜・ふきだし・お部屋の太陽・月）<br><a href="https://free-icons.net/" target="_blank" rel="noopener">フリーアイコンズ</a>（ホーム・封筒・ゲーム機・お部屋の掲示板）<br><a href="http://flat-icon-design.com/?p=103" target="_blank" rel="noopener">FLAT ICON DESIGN</a>（お部屋の郵便受け）<br><a href="https://kenney.nl/assets/furniture-kit" target="_blank" rel="noopener">Kenney</a>（お部屋の3D家具：ベッド・机・本棚・椅子・ラグ・ランプ・植木・ノートPC）</dd>
       <dt>文字</dt><dd><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></dd>
       <dt>運営</dt><dd>花詩 はな</dd>
       <dt>制作</dt><dd>イロハミント（湊音ヒロ）</dd>
@@ -196,16 +250,16 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
 </footer>
 
 
-<nav class="tabbar" aria-label="メインメニュー">
-  <button class="tab on" data-page="top"><i><b class="ti" style="background-image:url(img/ico-home.png)"></b></i><span>ホーム</span></button>
-  <button class="tab" data-page="profile"><i><b class="rb"></b></i><span>プロフィール</span></button>
-  <button class="tab" data-page="play"><i><b class="ti" style="background-image:url(img/ico-sakura.png)"></b></i><span>あそぶ</span></button>
+<nav class="tabbar" aria-label="お部屋へもどる">
+  <button class="tab" data-page="room"><i><b class="ti" style="background-image:url(img/ico-home.png)"></b></i><span>お部屋へもどる</span></button>
 </nav>
 
-<script src="config.js?v=202611302359"></script>
-<script src="gate.js?v=202611302359"></script>
-<script src="intro.js?v=202611302359"></script>
-<script src="api.js?v=202611302359"></script>
-<script src="app.js?v=202611302359"></script>
+<script src="config.js?v=202612010301"></script>
+<script src="gate.js?v=202612010301"></script>
+<script src="intro.js?v=202612010301"></script>
+<script src="api.js?v=202612010301"></script>
+<script src="app.js?v=202612010301"></script>
+<script src="room3d.js?v=202612010301"></script>
+<script src="room.js?v=202612010301"></script>
 </body>
 </html>
