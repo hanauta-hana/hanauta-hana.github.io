@@ -53,7 +53,7 @@ document.querySelectorAll('#page-room .rm-item[data-act]').forEach(function(b){
     var a=b.dataset.act;
     if(armed===b){var zk=b.id.replace('rm-','');goFn=fname[zk]||'';disarm();tag.classList.remove('show');if(window.RM3D&&RM3D.zoomTo)RM3D.zoomTo(zk);setTimeout(function(){openGo(a)},380);return}
     disarm();armed=b;b.classList.add('armed');
-    info((fname[b.id.replace('rm-','')]||'')+'：'+dest[a]+'へ行く？',(desc[a]||'')+'\nもう1回タップでメニューがひらくよ');
+    info((fname[b.id.replace('rm-','')]||'')+'：'+(a==='sleep'?'おやすみする？':a==='play'?'あそぶ？':dest[a]+'へ行く？'),(desc[a]||'')+(a==='sleep'?'\nもう1回タップで切りかえるよ':'\nもう1回タップでメニューがひらくよ'));
     armTm=setTimeout(disarm,3200);
   });
 });
