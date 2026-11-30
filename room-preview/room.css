@@ -195,4 +195,4 @@ body.on-room header.top .logo{width:118px;max-width:none;margin:0;filter:drop-sh
 #page-room .rm-scene.night::before{background:radial-gradient(circle,rgba(255,225,238,.35) 0 5px,transparent 6px) 0 0/44px 44px,radial-gradient(circle,rgba(255,150,190,.3) 0 4px,transparent 5px) 22px 22px/44px 44px}
 /* 郵便受けのラベルは左端で見切れるので、左寄せにする */
 @keyframes rmhop3{50%{transform:translate(0,calc(-50% - 3px))}}
-#page-room #rm-scene #rm-post::after,#page-room #rm-scene #rm-post.armed::after{left:0;transform:translate(0,-50%);animation-name:rmhop3}
+#page-room #rm-scene #rm-post::after,#page-room #rm-scene #rm-post.armed::after{left:0;transform:translate(0,-50%);animation-name:rmhop3!important}
