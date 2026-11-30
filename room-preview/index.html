@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<style>html.locked body>:not(#gate){visibility:hidden}</style>
+<script>/* 自動更新チェック: version.json と違えば読み込み直す */
+window.HANA_V="202611282055";
+(function(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+if(j&&j.v&&j.v!==window.HANA_V){var k="hana_vr";if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v);
+var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){location.replace(u.toString())};try{fetch(location.pathname,{cache:"reload"}).then(go,go)}catch(e){go()}}}).catch(function(){})}catch(e){}})();
+</script>
+<script>try{if(!sessionStorage.getItem("hana_gate_ok"))document.documentElement.className="locked"}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>花詩 はな | 公式サイト</title>
+<meta name="description" content="花詩はな(Mirrativ配信者・VTuber)の公式サイト。毎日17:30と22:00に雑談配信しています。">
+<meta name="theme-color" content="#f6a8c8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="花詩はな">
+<meta property="og:type" content="website">
+<meta property="og:title" content="花詩 はな | 公式サイト">
+<meta property="og:description" content="毎日17:30と22:00に雑談配信。おみくじ・スタンプカードもあるよ🌸">
+<meta property="og:image" content="img/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css?v=202611282055"><link rel="stylesheet" href="room.css">
+</head>
+<body>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+
+<header class="top">
+  <h1 class="logo-wrap"><img src="img/logo.png" alt="花詩 はな" class="logo"></h1>
+</header>
+
+<main>
+<!-- ================= TOP ================= -->
+<section class="page active" id="page-top" aria-label="トップ">
+  <div class="hero card">
+    <div class="hero-img"><img src="img/hero-bg.webp" alt="花詩はなのイラスト(桜の和装)"><img class="hero-logo" src="img/logo.png" alt="花詩 はな"><p class="serif" id="home-serif">いらっしゃいませ、<br>飼い主さん</p></div>
+    <div class="hero-body">
+      <p class="fm" aria-hidden="true"><img src="img/ico-sakura.png" alt=""><img src="img/ribbon.png" alt=""><img src="img/ico-sakura.png" alt=""></p>
+      <p class="catch" id="home-catch">ゆるっと毎日おしゃべり配信</p>
+      <p class="sub" id="home-sub">雑談・歌・ゲームをのんびりお届け。<br>専属飼い主さん、いつでも遊びにきてね。</p>
+      <a class="btn big" id="btn-live" href="https://www.mirrativ.com/user/155617998" target="_blank" rel="noopener"><img class="ei" src="img/ico-sakura.png" alt=""> Mirrativで配信を見る</a>
+      <a class="btn ghost" href="https://x.com/hana_game0705" target="_blank" rel="noopener">𝕏 はなのXをみる</a>
+      <a class="btn ghost" href="https://gi-pt.com/main/wishlist/fan-view/3a1c81b3-83ed-ddc0-2f38-d302c37a3aaa" target="_blank" rel="noopener">☕ ほしいものリスト</a>
+    </div>
+  </div>
+
+  <div class="card" id="week-card">
+    <h2 class="h"><span class="rb"></span>今週の配信予定</h2>
+    <p class="note" id="week-range"></p>
+    <ul class="week" id="week"></ul>
+    <p class="note small">※急なお休み・変更はXでお知らせします</p>
+  </div>
+
+  <div class="card">
+    <h2 class="h"><span><img class="ei" src="img/ico-sakura.png" alt=""></span>お知らせ</h2>
+    <ul class="news" id="news"></ul>
+  </div>
+</section>
+
+<!-- ================= ROOM ================= -->
+<section class="page" id="page-room" aria-label="お部屋">
+  <div class="rm-scene" id="rm-scene">
+ <div id="rm-dark"></div>
+ <div class="rm-wall"></div><div class="rm-rail"></div><div class="rm-floor"></div><img class="rm-floorimg" src="img/room-floor.svg" alt="">
+ <button class="rm-item" id="rm-window" data-act="sns"><img src="img/room-window.svg" alt="窓"></button>
+ <button class="rm-item" id="rm-calendar" data-act="week"><svg id="rm-calsvg" viewBox="17 10 107 120" xmlns="http://www.w3.org/2000/svg" aria-label="カレンダー"> <g> <path fill="#E4E4E4" d="M19.035,124.089c-0.102,0.949-0.214,1.682-0.337,2.171c0.324-0.112,10.166,1.227,38.004,1.227c0.243-0.312,25.277,0,25.277,0s36.359,0.1,41.294-0.954c0.084,0.021-0.005-0.352-0.186-1.949c-5.073,1.386-11.533,0.973-11.533,0.973s-55.088-0.321-55.344,0C33.592,125.556,22.783,124.497,19.035,124.089z M18.695,126.272l0.002-0.013C18.687,126.262,18.687,126.268,18.695,126.272z"/> <path fill="#EBEBEB" d="M17.735,122.52c-0.105,0.949-0.22,1.683-0.346,2.171c0.332-0.112,10.42,1.227,38.953,1.227c0.251-0.311,25.91,0,25.91,0s37.267,0.1,42.327-0.955c0.083,0.021-0.005-0.35-0.191-1.948c-5.201,1.387-11.823,0.974-11.823,0.974s-56.463-0.322-56.725,0C32.658,123.987,21.577,122.928,17.735,122.52z M17.387,124.704l0.002-0.014C17.379,124.693,17.379,124.698,17.387,124.704z"/> <path fill="#F1F1F1" d="M17.918,21.043c0.112,11.403,0.832,93.709-1.839,101.725c0.338-0.073,10.25,1.32,39.749,1.32c0.261-0.262,56.753,0,56.753,0s7.726,0.393,13.043-1.091c0.434,0.087-2.807-6.94-2.844-101.955H17.918z M16.074,122.781l0.005-0.013C16.066,122.771,16.066,122.776,16.074,122.781z"/> <path fill="#E87BA0" d="M17.7,14.2c-0.2,0-0.4,0.2-0.4,0.4v6.1 c0,0.2,0.2,0.4,0.4,0.4h105.2c0.2,0,0.4-0.2,0.4-0.4V14.6c0-0.2-0.2-0.4-0.4-0.4H17.7z M68.9,17.6c0-0.8,0.6-1.4,1.4-1.4c0.8,0,1.4,0.6,1.4,1.4s-0.6,1.4-1.4,1.4 C69.5,19.1,68.9,18.4,68.9,17.6z"/>              </g> <g id="rm-calbody"></g></svg></button>
+ <button class="rm-item" id="rm-frame" data-act="top" aria-label="はなのページ"><svg viewBox="6 22 130 98" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="rmfc"><rect x="17.48" y="33.907" width="106.771" height="73.918"/></clipPath></defs><rect x="6.529" y="22.956" width="128.673" height="95.821" fill="#E58FA8"/><rect x="12.552" y="28.979" width="116.627" height="83.774" fill="#FFE6EE"/><rect x="17.48" y="33.907" width="106.771" height="73.918" fill="#F3F3F3"/><image href="img/hero-bg.webp" x="17.48" y="33.907" width="106.771" height="73.918" preserveAspectRatio="xMidYMin slice" clip-path="url(#rmfc)"/></svg></button>
+ <button class="rm-item" id="rm-light" aria-label="電気"><img src="img/room-light.svg" alt="照明"></button>
+ <button class="rm-item" id="rm-tansu" data-act="gallery"><img src="img/room-tansu.svg" alt="タンス"></button>
+ <button class="rm-item" id="rm-bed" data-act="profile"><img src="img/room-bed.svg" alt="ベッド"></button>
+ <button class="rm-item" id="rm-table" data-act="contact"><img src="img/room-table.svg" alt="テーブル"></button>
+ <button class="rm-item" id="rm-chibi"><img src="img/room-chibi.png" alt="はなちゃん"></button>
+ <div class="rm-tag" id="rm-tag"></div>
+</div>
+  <p class="rm-hint">家具をタップすると、そのページへ行けるよ。<br>壁の額縁は、はなのページへの入口だよ。<br>ねこのはなちゃんは、つまんで動かせるよ。<br>照明をタップすると、電気がきえるよ。</p>
+</section>
+<div id="rm-sns" role="dialog" aria-label="配信・SNS"><div class="rm-box">
+  <h3>はなのお外のばしょ</h3>
+  <a class="btn big" href="https://www.mirrativ.com/user/155617998" target="_blank" rel="noopener"><img class="ei" src="img/ico-sakura.png" alt=""> Mirrativで配信を見る</a>
+  <a class="btn ghost" href="https://x.com/hana_game0705" target="_blank" rel="noopener">𝕏 はなのXをみる</a>
+  <a class="btn ghost" href="https://gi-pt.com/main/wishlist/fan-view/3a1c81b3-83ed-ddc0-2f38-d302c37a3aaa" target="_blank" rel="noopener">ほしいものリスト</a>
+  <button class="btn ghost x" type="button">とじる</button>
+</div></div>
+
+<!-- ================= PROFILE ================= -->
+<section class="page" id="page-profile" aria-label="プロフィール">
+  <div class="card">
+    <h2 class="h"><span class="rb"></span>プロフィール</h2>
+    <div class="outfit-stage"><img class="stage-logo" src="img/logo.png" alt="花詩 はな"><img id="outfit-img" class="swap" alt="花詩はなの立ち絵" decoding="async"></div>
+    <div class="outfit-tabs" id="outfit-tabs" role="tablist" aria-label="衣装きりかえ"></div>
+    <dl class="prof" id="prof"></dl>
+  </div>
+
+  <div class="card chibi-card">
+    <img src="img/chibi.png" alt="ちびはな" class="chibi">
+    <div>
+      <h2 class="h"><span><img class="ei" src="img/ico-sakura.png" alt=""></span>ひとこと</h2>
+      <p id="hitokoto"></p>
+    </div>
+  </div>
+
+  <div class="card" id="gallery-card">
+    <h2 class="h"><span><img class="ei" src="img/ico-game.png" alt=""></span>配信のひとこま</h2>
+    <div class="strip" id="gallery"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="h"><span><img class="ei" src="img/ico-heart.png" alt=""></span>リンク</h2>
+    <ul class="links" id="links"></ul>
+  </div>
+</section>
+
+<!-- ================= PLAY ================= -->
+<section class="page" id="page-play" aria-label="あそぶ・ご連絡">
+  <div class="seg" role="tablist" aria-label="あそぶメニュー">
+    <button class="seg-btn on" data-seg="omikuji" role="tab"><img class="ei" src="img/ico-heart.png" alt=""> おみくじ</button>
+    <button class="seg-btn" data-seg="stamp" role="tab"><img class="ei" src="img/ico-sakura.png" alt=""> スタンプ</button>
+    <button class="seg-btn" data-seg="msg" role="tab"><img class="ei" src="img/ico-bubble.png" alt=""> メッセージ</button>
+    <button class="seg-btn" data-seg="contact" role="tab"><img class="ei" src="img/ico-mail.png" alt=""> 連絡</button>
+  </div>
+
+  <!-- おみくじ -->
+  <div class="card seg-body on" id="seg-omikuji">
+    <h2 class="h"><span class="rb"></span>はなのおみくじ</h2>
+    <p class="note">1日1回ひけます。ひくとスタンプカードにスタンプが押されるよ<img class="ei" src="img/ico-sakura.png" alt=""></p>
+    <div class="omikuji">
+      <button class="box" id="omikuji-btn" aria-label="おみくじをひく">
+        <span class="box-ribbon"><b class="rb"></b></span>
+        <span class="box-txt">タップしてひく</span>
+      </button>
+      <div class="result" id="omikuji-result" hidden>
+        <p class="rank" id="o-rank"></p>
+        <p class="msg" id="o-msg"></p>
+        <p class="item" id="o-item"></p>
+        <a class="btn ghost" id="o-share" href="#" target="_blank" rel="noopener">𝕏 結果をポストする</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- スタンプ -->
+  <div class="card seg-body" id="seg-stamp">
+    <h2 class="h"><span><img class="ei" src="img/ico-sakura.png" alt=""></span>スタンプカード</h2>
+    <p class="note">おみくじをひいた日にスタンプが1つ。10個たまるとごほうびメッセージ！</p>
+    <div class="stamp-card" id="stamp-card"></div>
+    <p class="stamp-count" id="stamp-count"></p>
+    <div class="reward" id="stamp-reward" hidden>
+      🎉 <span id="reward-text">コンプリートおめでとう！<br>この画面をスクショして、配信中にはなに見せてね</span><img class="ei" src="img/ico-heart.png" alt="">
+    
+      <a class="btn ghost" id="stamp-share" href="#" target="_blank" rel="noopener">𝕏 コンプリートをポストする</a>
+    </div>
+  </div>
+
+  <!-- 匿名メッセージ -->
+  <div class="card seg-body" id="seg-msg">
+    <h2 class="h"><span><img class="ei" src="img/ico-bubble.png" alt=""></span>匿名メッセージ</h2>
+    <p class="note">お名前なしで、はなにメッセージを送れます。配信で読ませていただくことがあります。</p>
+    <form class="form" id="form-msg">
+      <label>メッセージ <small id="msg-len">0/300</small>
+        <textarea name="body" rows="5" maxlength="300" required placeholder="感想・質問・応援など、なんでもどうぞ🌸"></textarea>
+      </label>
+      <label class="check"><input type="checkbox" name="read_ok" checked> 配信やXで紹介されてもOK(名前は出ません)</label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn big" type="submit"><img class="ei" src="img/ico-bubble.png" alt=""> そうしんする</button>
+      <p class="form-status" id="msg-status" role="status"></p>
+    </form>
+  </div>
+
+  <!-- お問い合わせ -->
+  <div class="card seg-body" id="seg-contact">
+    <h2 class="h"><span><img class="ei" src="img/ico-mail.png" alt=""></span>お問い合わせ</h2>
+    <p class="note">お仕事・コラボなどのご連絡はこちらから。返信が必要な場合は連絡先をご記入ください。</p>
+    <form class="form" id="form-contact">
+      <label>お名前
+        <input type="text" name="name" required maxlength="50" placeholder="お名前 / ニックネーム">
+      </label>
+      <label>返信先 <small>(XのID・メールなど)</small>
+        <input type="text" name="reply_to" required maxlength="100" placeholder="@xxxx / xxx@example.com">
+      </label>
+      <label>ご用件
+        <select name="kind">
+          <option>コラボ・企画のご相談</option>
+          <option>お仕事のご依頼</option>
+          <option>その他</option>
+        </select>
+      </label>
+      <label>内容 <small id="ct-len">0/1000</small>
+        <textarea name="body" rows="6" maxlength="1000" required></textarea>
+      </label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn big" type="submit"><img class="ei" src="img/ico-mail.png" alt=""> そうしんする</button>
+      <p class="form-status" id="ct-status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>© 2026 花詩 はな</p>
+  <details class="credit">
+    <summary>クレジット</summary>
+    <dl>
+      <dt>素材</dt><dd><a href="https://tsukatte.com/" target="_blank" rel="noopener">ツカッテ</a>（リボン・花びら・ハート・月・スタンプの花と桜の木）<br><a href="https://illustimage.com/" target="_blank" rel="noopener">イラストイメージ</a>（桜・ふきだし）<br><a href="https://free-icons.net/" target="_blank" rel="noopener">フリーアイコンズ</a>（ホーム・封筒・ゲーム機・お部屋の家具・床・カレンダー）</dd>
+      <dt>文字</dt><dd><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></dd>
+      <dt>運営</dt><dd>花詩 はな</dd>
+      <dt>制作</dt><dd>イロハミント（湊音ヒロ）</dd>
+    </dl>
+  </details>
+  <button type="button" id="refresh-btn" class="refresh-btn">最新版に更新</button>
+</footer>
+
+
+<nav class="tabbar" aria-label="お部屋へもどる">
+  <button class="tab" data-page="room"><i><b class="ti" style="background-image:url(img/ico-home.png)"></b></i><span>お部屋へもどる</span></button>
+</nav>
+
+<script src="config.js?v=202611282055"></script>
+<script src="gate.js?v=202611282055"></script>
+<script src="intro.js?v=202611282055"></script>
+<script src="api.js?v=202611282055"></script>
+<script src="app.js?v=202611282055"></script>
+<script src="room.js"></script>
+</body>
+</html>
