@@ -77,7 +77,7 @@ function bandItems(){
     a.push({k:'news',l:'お知らせ',t:(d?d+' ':'')+n.textContent.replace(d,'').trim()})});
   return a.slice(0,5);
 }
-function bandShow(){var a=bandItems();if(!a.length){band.style.visibility='hidden';return}band.style.visibility='';var it=a[bandI++%a.length];if(a.length<2&&bandT.textContent===it.t)return;band.classList.add('swap');setTimeout(function(){band.querySelector('em').textContent=it.l;bandT.textContent=it.t;bandAct=it.k;band.classList.remove('swap')},180)}
+function bandShow(){var a=bandItems();if(!a.length){band.style.visibility='hidden';return}band.style.visibility='';var it=a[bandI++%a.length];if(a.length<2&&bandT.textContent===it.t&&!bandT.classList.contains('mq'))return;band.classList.add('swap');setTimeout(function(){band.querySelector('em').textContent=it.l;bandT.textContent='';var ii=document.createElement('i');ii.textContent=it.t;bandT.appendChild(ii);bandT.classList.remove('mq');bandT.style.removeProperty('--mq');var ov=ii.scrollWidth-bandT.clientWidth;if(ov>4){bandT.style.setProperty('--mq',-(ov+8)+'px');void bandT.offsetWidth;bandT.classList.add('mq')}bandAct=it.k;band.classList.remove('swap')},180)}
 band.addEventListener('click',function(){disarm();go(bandAct)});
 setTimeout(bandShow,600);setInterval(bandShow,4500);
 /* ---- 拡大から戻る: 選択画面が全部閉じたら部屋全体に戻す ---- */
