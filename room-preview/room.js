@@ -58,12 +58,13 @@ document.getElementById('rm-menubtn').addEventListener('click',function(){disarm
 mn.addEventListener('click',function(e){if(e.target===mn||e.target.classList.contains('x')){mn.classList.remove('on');return}var g=e.target.closest('[data-go]');if(g){mn.classList.remove('on');go(g.dataset.go)}});
 var band=document.getElementById('rm-band'),bandT=document.getElementById('rm-band-t'),bandI=0,bandAct='news';
 function bandItems(){
-  var a=[],n=document.querySelector('#news li'),t=document.querySelector('#week li.today');
-  if(n&&n.textContent.trim()&&!/いまはお知らせはありません/.test(n.textContent)){var tm=n.querySelector('time');a.push({k:'news',l:'NEW',t:(tm?tm.textContent+' ':'')+n.textContent.replace(tm?tm.textContent:'','').trim()})}
-  if(t){var sl=t.querySelectorAll('.slot');var s=sl.length?Array.prototype.map.call(sl,function(x){return x.querySelector('.t').textContent+' '+x.querySelector('.n').firstChild.textContent.trim()}).join(' / '):'今日は配信おやすみ';a.push({k:'week',l:'TODAY',t:s})}
-  return a;
+  var a=[];document.querySelectorAll('#news li').forEach(function(n){
+    if(!n.textContent.trim()||/いまはお知らせはありません/.test(n.textContent))return;
+    var tm=n.querySelector('time'),d=tm?tm.textContent:'';
+    a.push({k:'news',l:'お知らせ',t:(d?d+' ':'')+n.textContent.replace(d,'').trim()})});
+  return a.slice(0,5);
 }
-function bandShow(){var a=bandItems();if(!a.length){band.style.visibility='hidden';return}band.style.visibility='';var it=a[bandI++%a.length];band.classList.add('swap');setTimeout(function(){band.querySelector('em').textContent=it.l;bandT.textContent=it.t;bandAct=it.k;band.classList.remove('swap')},180)}
+function bandShow(){var a=bandItems();if(!a.length){band.style.visibility='hidden';return}band.style.visibility='';var it=a[bandI++%a.length];if(a.length<2&&bandT.textContent===it.t)return;band.classList.add('swap');setTimeout(function(){band.querySelector('em').textContent=it.l;bandT.textContent=it.t;bandAct=it.k;band.classList.remove('swap')},180)}
 band.addEventListener('click',function(){disarm();go(bandAct)});
 setTimeout(bandShow,600);setInterval(bandShow,4500);
 /* ---- 電気のオンオフ ---- */
