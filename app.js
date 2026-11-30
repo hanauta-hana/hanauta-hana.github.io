@@ -222,7 +222,7 @@ renderStamps();
     $('#o-share').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text);
     res.hidden=false;
   }
-  function lock(){btn.disabled=true;$('.box-txt',btn).textContent='また明日ね🌸'}
+  function lock(){btn.disabled=true;$('.box-txt',btn).textContent='また明日ね'}
   var today=jstDate(), saved=store.get('hana_omikuji',null);
   if(saved&&saved.date===today){show(saved.result);lock();}
   btn.addEventListener('click',function(){
@@ -247,16 +247,16 @@ function bindForm(formSel,statusSel,lenSel,table,max,build){
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(f.website.value) return;                    // ボット対策(ハニーポット)
-    if(Date.now()-lastSent<15000){st.className='form-status ng';st.textContent='少し時間をあけてからもう一度送ってね🌸';return}
+    if(Date.now()-lastSent<15000){st.className='form-status ng';st.textContent='少し時間をあけてからもう一度送ってね';return}
     var row=build(f);
     if(!row.body.trim()) return;
     st.className='form-status';st.textContent='送信中…';
     API.insert(table,row).then(function(mode){
       lastSent=Date.now(); f.reset(); len.textContent='0/'+max;
       st.className='form-status ok';
-      st.textContent= mode==='demo' ? '(試作モード)送信のテストができました🌸' : '送信しました！ありがとう🌸';
+      st.textContent= mode==='demo' ? '(試作モード)送信のテストができました' : '送信しました！ありがとう';
     }).catch(function(){
-      st.className='form-status ng';st.textContent='うまく送れませんでした。時間をおいてもう一度お願いします🙏';
+      st.className='form-status ng';st.textContent='うまく送れませんでした。時間をおいてもう一度お願いします';
     });
   });
 }

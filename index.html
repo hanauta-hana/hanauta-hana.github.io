@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <style>html.locked body>:not(#gate){visibility:hidden}</style>
 <script>/* 自動更新チェック: version.json と違えば読み込み直す */
-window.HANA_V="202611282055";
+window.HANA_V="202612010010";
 (function(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
 if(j&&j.v&&j.v!==window.HANA_V){var k="hana_vr";if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v);
 var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){location.replace(u.toString())};try{fetch(location.pathname,{cache:"reload"}).then(go,go)}catch(e){go()}}}).catch(function(){})}catch(e){}})();
@@ -26,10 +26,11 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
 <meta name="apple-mobile-web-app-title" content="花詩はな">
 <meta property="og:type" content="website">
 <meta property="og:title" content="花詩 はな | 公式サイト">
-<meta property="og:description" content="毎日17:30と22:00に雑談配信。おみくじ・スタンプカードもあるよ🌸">
-<meta property="og:image" content="img/icon-512.png">
-<meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="style.css?v=202611282055">
+<meta property="og:description" content="毎日17:30と22:00に雑談配信。おみくじ・スタンプカードもあるよ">
+<meta property="og:image" content="https://hanauta-hana.github.io/img/ogp.png">
+<meta property="og:url" content="https://hanauta-hana.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=202612010010">
 </head>
 <body>
 <div class="petals" id="petals" aria-hidden="true"></div>
@@ -50,7 +51,7 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
       <p class="sub" id="home-sub">雑談・歌・ゲームをのんびりお届け。<br>専属飼い主さん、いつでも遊びにきてね。</p>
       <a class="btn big" id="btn-live" href="https://www.mirrativ.com/user/155617998" target="_blank" rel="noopener"><img class="ei" src="img/ico-sakura.png" alt=""> Mirrativで配信を見る</a>
       <a class="btn ghost" href="https://x.com/hana_game0705" target="_blank" rel="noopener">𝕏 はなのXをみる</a>
-      <a class="btn ghost" href="https://gi-pt.com/main/wishlist/fan-view/3a1c81b3-83ed-ddc0-2f38-d302c37a3aaa" target="_blank" rel="noopener">☕ ほしいものリスト</a>
+      <a class="btn ghost" href="https://gi-pt.com/main/wishlist/fan-view/3a1c81b3-83ed-ddc0-2f38-d302c37a3aaa" target="_blank" rel="noopener"><img class="ei" src="img/ico-heart.png" alt=""> ほしいものリスト</a>
     </div>
   </div>
 
@@ -129,7 +130,7 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
     <div class="stamp-card" id="stamp-card"></div>
     <p class="stamp-count" id="stamp-count"></p>
     <div class="reward" id="stamp-reward" hidden>
-      🎉 <span id="reward-text">コンプリートおめでとう！<br>この画面をスクショして、配信中にはなに見せてね</span><img class="ei" src="img/ico-heart.png" alt="">
+      <img class="ei" src="img/ico-sakura.png" alt=""> <span id="reward-text">コンプリートおめでとう！<br>この画面をスクショして、配信中にはなに見せてね</span><img class="ei" src="img/ico-heart.png" alt="">
     
       <a class="btn ghost" id="stamp-share" href="#" target="_blank" rel="noopener">𝕏 コンプリートをポストする</a>
     </div>
@@ -141,7 +142,7 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
     <p class="note">お名前なしで、はなにメッセージを送れます。配信で読ませていただくことがあります。</p>
     <form class="form" id="form-msg">
       <label>メッセージ <small id="msg-len">0/300</small>
-        <textarea name="body" rows="5" maxlength="300" required placeholder="感想・質問・応援など、なんでもどうぞ🌸"></textarea>
+        <textarea name="body" rows="5" maxlength="300" required placeholder="感想・質問・応援など、なんでもどうぞ"></textarea>
       </label>
       <label class="check"><input type="checkbox" name="read_ok" checked> 配信やXで紹介されてもOK(名前は出ません)</label>
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -154,6 +155,7 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
   <div class="card seg-body" id="seg-contact">
     <h2 class="h"><span><img class="ei" src="img/ico-mail.png" alt=""></span>お問い合わせ</h2>
     <p class="note">お仕事・コラボなどのご連絡はこちらから。返信が必要な場合は連絡先をご記入ください。</p>
+    <p class="note small">いただいた内容(お名前・連絡先を含む)は、ご返信とご連絡のためだけに使い、それ以外の目的では使いません。</p>
     <form class="form" id="form-contact">
       <label>お名前
         <input type="text" name="name" required maxlength="50" placeholder="お名前 / ニックネーム">
@@ -200,10 +202,10 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
   <button class="tab" data-page="play"><i><b class="ti" style="background-image:url(img/ico-sakura.png)"></b></i><span>あそぶ</span></button>
 </nav>
 
-<script src="config.js?v=202611282055"></script>
-<script src="gate.js?v=202611282055"></script>
-<script src="intro.js?v=202611282055"></script>
-<script src="api.js?v=202611282055"></script>
-<script src="app.js?v=202611282055"></script>
+<script src="config.js?v=202612010010"></script>
+<script src="gate.js?v=202612010010"></script>
+<script src="intro.js?v=202612010010"></script>
+<script src="api.js?v=202612010010"></script>
+<script src="app.js?v=202612010010"></script>
 </body>
 </html>
