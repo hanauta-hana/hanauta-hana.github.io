@@ -39,7 +39,7 @@ function go(act){
   if(act==='contact'){var b=document.querySelector('[data-seg=contact]');if(b)b.click()}
   if(t[1]&&act!=='contact'){setTimeout(function(){var e=document.querySelector(t[1]);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},120)}
 }
-var dest={top:'はなのページ',sns:'配信・SNS',week:'今週の配信予定',gallery:'ギャラリー',profile:'プロフィール',contact:'お問い合わせ'};
+var dest={top:'はなのページ',sns:'外部リンク',week:'今週の配信予定',gallery:'ギャラリー',profile:'プロフィール',contact:'お問い合わせ'};
 var armed=null,armTm;
 function disarm(){if(armed){armed.classList.remove('armed');armed=null}clearTimeout(armTm)}
 document.querySelectorAll('#page-room .rm-item[data-act]').forEach(function(b){
