@@ -170,3 +170,5 @@ body.on-room header.top .logo{width:92px;max-width:none;margin:0;filter:drop-sha
 #page-room #rm-scene .rm-item.armed::after{opacity:1!important}
 #page-room #rm-scene .rm-item.armed:not(#rm-yarn)::after{animation:rmhop2 1.2s ease-in-out infinite}
 #page-room #rm-scene #rm-yarn.armed::after{animation:rmhop 1.2s ease-in-out infinite}
+/* タップはキャンバスの光線判定で行う(四角い当たり判定は使わない) */
+#page-room .rm-item:not(#rm-chibi){pointer-events:none}
