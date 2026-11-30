@@ -33,6 +33,7 @@ function go(act){
   if(PL[act]){var b=document.querySelector(t[1]);if(b)b.click()}
   if(t[1]&&!PL[act]){setTimeout(function(){var e=document.querySelector(t[1]);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},120)}
 }
+var fname={window:'窓',calendar:'カレンダー',frame:'額',light:'ランプ',tansu:'本棚',bed:'ベッド',phone:'机',board:'掲示板',yarn:'毛糸玉'};
 var dest={top:'はなのページ',sns:'外部リンク',play:'あそぶ',week:'今週の配信予定',gallery:'ギャラリー',profile:'プロフィール',contact:'お問い合わせ',omikuji:'おみくじ',stamp:'スタンプ',msg:'メッセージ',news:'お知らせ'};
 var desc={top:'はなのトップページ。立ち絵が見られるよ',sns:'配信やSNSなど、外のリンクがまとまっているよ',play:'おみくじ・スタンプ・メッセージで遊べるよ',week:'今週の配信予定をチェックできるよ',gallery:'イラストやギャラリーを見られるよ',profile:'はなのプロフィールだよ',contact:'お仕事やご連絡はこちらから',news:'最新のお知らせを見られるよ'};
 var infoT=document.getElementById('rm-info-t'),infoD=document.getElementById('rm-info-d'),infoEl=document.getElementById('rm-info'),infoTm;
@@ -40,20 +41,21 @@ function info(t,d){infoT.textContent=t;infoD.textContent=d;infoEl.classList.add(
 function infoOff(){infoEl.classList.remove('on');infoT.textContent='お部屋をさんぽしてね';infoD.textContent='家具をタップすると、名前と行き先が出るよ'}
 var goM=document.getElementById('rm-go'),goB=document.getElementById('rm-go-b'),goT=document.getElementById('rm-go-t'),goAct=null;
 var goLab={top:['はなのページ','はなのページを見る'],news:['お知らせ','お知らせを見る'],week:['今週の配信予定','配信予定を見る'],gallery:['ギャラリー','ギャラリーを見る'],profile:['プロフィール','プロフィールを見る'],contact:['お問い合わせ','お問い合わせをひらく']};
-function openGo(a){if(!goLab[a]){go(a);return}goAct=a;goT.textContent=goLab[a][0];goB.textContent=goLab[a][1];goM.classList.add('on')}
+var goFn='';
+function openGo(a){if(!goLab[a]){go(a);return}goAct=a;goT.textContent=(goFn?goFn+'｜':'')+goLab[a][0];goB.textContent=goLab[a][1];goM.classList.add('on')}
 goM.addEventListener('click',function(e){if(e.target===goM||e.target.classList.contains('x')){goM.classList.remove('on');return}if(e.target===goB){goM.classList.remove('on');go(goAct)}});
 var armed=null,armTm;
 function disarm(){if(armed){armed.classList.remove('armed');armed=null;infoOff()}clearTimeout(armTm)}
 document.querySelectorAll('#page-room .rm-item[data-act]').forEach(function(b){
   b.addEventListener('click',function(){
     var a=b.dataset.act;
-    if(armed===b){var zk=b.id.replace('rm-','');disarm();tag.classList.remove('show');if(window.RM3D&&RM3D.zoomTo)RM3D.zoomTo(zk);setTimeout(function(){openGo(a)},380);return}
+    if(armed===b){var zk=b.id.replace('rm-','');goFn=fname[zk]||'';disarm();tag.classList.remove('show');if(window.RM3D&&RM3D.zoomTo)RM3D.zoomTo(zk);setTimeout(function(){openGo(a)},380);return}
     disarm();armed=b;b.classList.add('armed');
-    info(dest[a]+'へ行く？',(desc[a]||'')+'\nもう1回タップでメニューがひらくよ');
+    info((fname[b.id.replace('rm-','')]||'')+'：'+dest[a]+'へ行く？',(desc[a]||'')+'\nもう1回タップでメニューがひらくよ');
     armTm=setTimeout(disarm,3200);
   });
 });
-var pm=document.getElementById('rm-play');
+var pm=document.getElementById('rm-play');pm.querySelector('h3').textContent='毛糸玉｜あそぶ';document.querySelector('#rm-sns h3').textContent='窓｜外部リンク';
 pm.addEventListener('click',function(e){if(e.target===pm||e.target.classList.contains('x')){pm.classList.remove('on');return}var g=e.target.closest('[data-go]');if(g){pm.classList.remove('on');go(g.dataset.go)}});
 document.getElementById('rm-sns').addEventListener('click',function(e){if(e.target===this||e.target.classList.contains('x'))this.classList.remove('on')});
 /* ---- 案内ラベル: 最初だけ表示、背景タップでまた表示 ---- */
