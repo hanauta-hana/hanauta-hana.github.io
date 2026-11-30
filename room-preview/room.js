@@ -49,7 +49,7 @@ document.querySelectorAll('#page-room .rm-item[data-act]').forEach(function(b){
     var a=b.dataset.act;
     if(armed===b){disarm();tag.classList.remove('show');openGo(a);return}
     disarm();armed=b;b.classList.add('armed');
-    info(dest[a]+'へ行く？','もう1回タップでメニュー ／ '+(desc[a]||''));
+    info(dest[a]+'へ行く？',(desc[a]||'')+'\nもう1回タップでメニューがひらくよ');
     armTm=setTimeout(disarm,3200);
   });
 });
