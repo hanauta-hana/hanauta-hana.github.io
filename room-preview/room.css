@@ -56,3 +56,15 @@ body.on-room .tabbar{display:none}
 #page-room .rm-item.armed{animation:rmarm .9s ease-in-out infinite}
 @keyframes rmarm{50%{transform:scale(1.05)}}
 #page-room .rm-item.armed img,#page-room .rm-item.armed svg{filter:drop-shadow(0 0 6px #ff7fa6) drop-shadow(0 0 2px #fff)}
+
+/* ---- お部屋を画面いっぱいにする ---- */
+body.on-room main{padding:0;max-width:none}
+body.on-room footer.foot{visibility:hidden}
+#page-room.active{position:fixed;inset:0;z-index:2;display:block;animation:none}
+#page-room .rm-scene{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,480px);max-width:none;height:auto;aspect-ratio:auto;margin:0;transform:translateX(-50%);border-radius:0;box-shadow:0 0 40px rgba(220,110,150,.25)}
+body.on-room header.top{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;right:auto;z-index:20;margin:0!important;padding:0!important;width:auto!important;text-align:left}
+body.on-room header.top .logo-wrap{margin:0}
+body.on-room header.top .logo{width:92px;max-width:none;margin:0;filter:drop-shadow(0 2px 5px rgba(180,60,100,.35))}
+#page-room .rm-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);margin:0;padding:6px 14px;background:rgba(255,255,255,.78);border-radius:14px;font-size:11px;line-height:1.6;color:#9a5a72;text-align:center;pointer-events:none;z-index:6;white-space:nowrap}
+#page-room .rm-hint p{margin:0}
+#page-room .rm-credit{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:6;border:0;background:rgba(255,255,255,.78);border-radius:999px;padding:5px 10px;font:inherit;font-size:10px;color:#9a5a72;cursor:pointer}

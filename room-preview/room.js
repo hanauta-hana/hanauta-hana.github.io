@@ -29,6 +29,11 @@ function say(el,text,ms){
     if(i===td){var o=document.createElementNS(N,'circle');o.setAttribute('cx',cx);o.setAttribute('cy',cy-1.7);o.setAttribute('r',4.6);o.setAttribute('fill','#E87BA0');g.appendChild(o)}
     T(cx,cy,i,5.4,i===td?'#fff':(c===0?'#E5638A':c===6?'#5B9BD5':'#444'),i===td?700:500);
   }
+var cr=document.getElementById('rm-credit');
+if(cr)cr.addEventListener('click',function(){
+  showPage('top');
+  setTimeout(function(){var d=document.querySelector('footer.foot details.credit');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}},200);
+});
 })();
 /* ---- 家具をタップ → 既存のページへ ---- */
 function go(act){
@@ -106,4 +111,9 @@ cb.addEventListener('pointerup',function(){
   }else{say(cb,lines[li++%lines.length])}
 });
 cb.addEventListener('pointercancel',function(){dr=null;cb.classList.remove('drag')});
+var cr=document.getElementById('rm-credit');
+if(cr)cr.addEventListener('click',function(){
+  showPage('top');
+  setTimeout(function(){var d=document.querySelector('footer.foot details.credit');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}},200);
+});
 })();
