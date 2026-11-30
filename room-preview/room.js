@@ -22,6 +22,45 @@ function say(el,text,ms){
   clearTimeout(tm);tm=setTimeout(function(){tag.classList.remove('show')},ms||1800);
   el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
 }
+/* ---- ページをお部屋の上に重ねて開く ---- */
+var shX=innerWidth/2,shY=innerHeight/2,shOn=null,shBack=null;
+document.addEventListener('pointerdown',function(e){shX=e.clientX;shY=e.clientY},true);
+function sheetScene(on){
+  var sc=document.getElementById('rm-scene');if(!sc)return;
+  sc.style.transformOrigin=shX+'px '+shY+'px';
+  sc.style.transition='transform .55s cubic-bezier(.2,.8,.2,1),filter .55s';
+  sc.style.transform=on?'scale(1.28)':'';
+  sc.style.filter=on?'blur(1.5px) brightness(.92)':'';
+}
+function closeSheet(quick){
+  if(!shOn)return;var p=shOn;shOn=null;
+  document.body.classList.remove('sheet-open');
+  if(shBack)shBack.classList.remove('on');
+  sheetScene(false);
+  if(quick){p.classList.remove('sheet-on','sheet-out');return}
+  p.classList.add('sheet-out');
+  setTimeout(function(){p.classList.remove('sheet-on','sheet-out')},320);
+}
+function openSheet(name){
+  var p=document.getElementById('page-'+name);if(!p)return;
+  if(!document.body.classList.contains('on-room')){showPage(name);return}
+  if(shOn)closeSheet(true);
+  if(!shBack){shBack=document.createElement('div');shBack.className='sheet-back';shBack.addEventListener('click',function(){closeSheet()});(document.querySelector('main')||document.body).appendChild(shBack)}
+  if(!p.querySelector('.sheet-bar')){
+    var bar=document.createElement('div');bar.className='sheet-bar';
+    bar.innerHTML='<i></i><button type="button">\u2715 \u3068\u3058\u308b</button>';
+    bar.querySelector('button').addEventListener('click',function(){closeSheet()});
+    var y0=null;
+    bar.addEventListener('touchstart',function(e){y0=e.touches[0].clientY},{passive:true});
+    bar.addEventListener('touchend',function(e){if(y0!==null&&e.changedTouches[0].clientY-y0>60)closeSheet();y0=null});
+    p.insertBefore(bar,p.firstChild);
+  }
+  p.scrollTop=0;shOn=p;
+  p.classList.add('sheet-on');document.body.classList.add('sheet-open');
+  shBack.classList.add('on');sheetScene(true);
+}
+window.openSheet=openSheet;window.closeSheet=closeSheet;
+var _sp=window.showPage;window.showPage=function(n,p){closeSheet(true);return _sp(n,p)};
 /* ---- 家具をタップ → 既存のページへ ---- */
 var PL={contact:1,omikuji:1,stamp:1,msg:1};
 function go(act){
@@ -30,7 +69,7 @@ function go(act){
   if(act==='play'){document.getElementById('rm-play').classList.add('on');return}
   var map={top:['top',null],week:['top','#week-card'],gallery:['profile','#gallery-card'],profile:['profile',null],contact:['play','[data-seg=contact]'],omikuji:['play','[data-seg=omikuji]'],stamp:['play','[data-seg=stamp]'],msg:['play','[data-seg=msg]'],news:['top','#news-card']};
   var t=map[act]; if(!t) return;
-  showPage(t[0]);
+  openSheet(t[0]);
   if(PL[act]){var b=document.querySelector(t[1]);if(b)b.click()}
   if(t[1]&&!PL[act]){setTimeout(function(){var e=document.querySelector(t[1]);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},120)}
 }
