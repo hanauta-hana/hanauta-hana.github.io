@@ -15,7 +15,7 @@
 #page-room #rm-calsvg{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 3px rgba(180,80,110,.25))}
 #page-room #rm-calbody text{font-family:-apple-system,"Hiragino Sans",sans-serif;text-anchor:middle}
 #page-room #rm-window{left:4%;top:4%;width:44%}
-#page-room #rm-tansu{right:1%;top:37%;width:38%}
+#page-room #rm-tansu{right:1%;top:43.5%;width:38%}
 #page-room #rm-bed{left:1%;top:49.5%;width:60%}
 #page-room #rm-table{right:2%;top:64%;width:34%}
 #page-room #rm-chibi{left:14%;top:45.5%;width:30%;z-index:5;animation:rmbob 3s ease-in-out infinite}
@@ -72,9 +72,9 @@ body.on-room header.top .logo{width:92px;max-width:none;margin:0;filter:drop-sha
 #page-room .rm-hint.gone{opacity:0;pointer-events:none}
 #page-room .rm-hint .rm-hint-ok{margin-top:6px;font-weight:700;color:#d6457a}
 
-#page-room #rm-omikuji{right:19%;top:34.5%;width:15%;z-index:3}
-#page-room #rm-stamp{right:6%;top:35%;width:13%;z-index:3}
+#page-room #rm-omikuji{right:19%;top:41.2%;width:15%;z-index:3}
+#page-room #rm-stamp{right:6%;top:41.8%;width:13%;z-index:3}
 #page-room #rm-phone{right:8.5%;top:59.8%;width:19%;z-index:3}
-#page-room #rm-post{left:40%;top:70%;width:20%;z-index:3}
+#page-room #rm-post{left:46%;top:53.5%;width:15%;z-index:3}
 
-#page-room #rm-board{left:3%;top:26%;width:30%;z-index:2}
+#page-room #rm-board{left:5%;top:30%;width:30%;z-index:2}
