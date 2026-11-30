@@ -93,9 +93,22 @@ body.on-room header.top .logo{width:92px;max-width:none;margin:0;filter:drop-sha
 #page-room #rm-light{animation:none;transform:none}
 #page-room .rm-item:active{transform:none}
 #page-room .rm-item.pop{animation:none}
-#page-room .rm-item.armed{animation:rmglow .9s ease-in-out infinite;box-shadow:0 0 0 3px #ff9ab8,0 0 16px 4px rgba(255,127,166,.7);background:rgba(255,255,255,.18)}
-@keyframes rmglow{50%{box-shadow:0 0 0 3px #ff7fa6,0 0 24px 8px rgba(255,127,166,.9)}}
+#page-room .rm-item.armed{animation:none;}
+@keyframes rmglow{50%{}}
 #page-room #rm-chibi{z-index:10;position:absolute;left:0;top:0;width:30%;animation:none}
 #page-room #rm-chibi img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(150,60,90,.25))}
 #page-room #rm-chibi.drag{transform:translateY(-3%)}
 #page-room .rm-tag{z-index:12}
+
+/* 背景: 水玉+やわらかいグラデ */
+#page-room .rm-scene{background:
+ radial-gradient(circle at 50% 46%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),
+ radial-gradient(circle,rgba(255,255,255,.7) 0 5px,transparent 6px) 0 0/44px 44px,
+ radial-gradient(circle,rgba(247,170,198,.35) 0 4px,transparent 5px) 22px 22px/44px 44px,
+ linear-gradient(180deg,#ffd0e0,#ffe6ef 45%,#ffd5e3)}
+/* 下の説明パネル */
+#page-room .rm-info{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:min(88%,380px);box-sizing:border-box;z-index:6;
+ background:rgba(255,255,255,.88);border:2px solid #fcd5e3;border-radius:18px;padding:10px 16px;text-align:center;color:#9a5a72;font-size:12px;line-height:1.6;box-shadow:0 4px 14px rgba(180,60,100,.15);display:flex;flex-direction:column;gap:2px;pointer-events:none}
+#page-room .rm-info b{font-size:15px;color:#d6457a}
+#page-room .rm-info.on{border-color:#ff9ab8;box-shadow:0 4px 18px rgba(255,127,166,.45)}
+#page-room .rm-info.on span{color:#7a4a60}

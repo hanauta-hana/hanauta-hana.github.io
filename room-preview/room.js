@@ -32,14 +32,18 @@ function go(act){
   if(t[1]&&!PL[act]){setTimeout(function(){var e=document.querySelector(t[1]);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},120)}
 }
 var dest={top:'はなのページ',sns:'外部リンク',play:'あそぶ',week:'今週の配信予定',gallery:'ギャラリー',profile:'プロフィール',contact:'お問い合わせ',omikuji:'おみくじ',stamp:'スタンプ',msg:'メッセージ',news:'お知らせ'};
+var desc={top:'はなちゃんのトップページ。立ち絵が見られるよ',sns:'配信やSNSなど、外のリンクがまとまっているよ',play:'おみくじ・スタンプ・メッセージで遊べるよ',week:'今週の配信予定をチェックできるよ',gallery:'イラストやギャラリーを見られるよ',profile:'はなちゃんのプロフィールだよ',contact:'お仕事やご連絡はこちらから',news:'最新のお知らせを見られるよ'};
+var infoT=document.getElementById('rm-info-t'),infoD=document.getElementById('rm-info-d'),infoEl=document.getElementById('rm-info'),infoTm;
+function info(t,d){infoT.textContent=t;infoD.textContent=d;infoEl.classList.add('on')}
+function infoOff(){infoEl.classList.remove('on');infoT.textContent='お部屋をさんぽしてね';infoD.textContent='家具をタップすると、行き先がここに出るよ'}
 var armed=null,armTm;
-function disarm(){if(armed){armed.classList.remove('armed');armed=null}clearTimeout(armTm)}
+function disarm(){if(armed){armed.classList.remove('armed');armed=null;infoOff()}clearTimeout(armTm)}
 document.querySelectorAll('#page-room .rm-item[data-act]').forEach(function(b){
   b.addEventListener('click',function(){
     var a=b.dataset.act;
     if(armed===b){disarm();tag.classList.remove('show');go(a);return}
     disarm();armed=b;b.classList.add('armed');
-    say(b,dest[a]+'へ行く？ もう1回タップ',3200);
+    info(dest[a]+'へ行く？','もう1回タップで移動 ／ '+(desc[a]||''));
     armTm=setTimeout(disarm,3200);
   });
 });
