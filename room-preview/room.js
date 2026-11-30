@@ -84,7 +84,7 @@ var li=0,cb=document.getElementById('rm-chibi');
 try{var sp=JSON.parse(localStorage.getItem('hanaPos')||'null');if(sp){cb.style.left=sp.l+'%';cb.style.top=sp.t+'%'}}catch(e){}
 function placeLine(){
   var c=cb.getBoundingClientRect(),px=c.left+c.width/2,py=c.top+c.height*0.7,hit=null;
-  ['light','calendar','window','frame','board','omikuji','stamp','phone','letter','tansu','bed','table'].forEach(function(id){
+  ['light','calendar','window','frame','board','omikuji','stamp','phone','letter','tansu','bed','table','table2'].forEach(function(id){
     var r=document.getElementById('rm-'+id).getBoundingClientRect();
     if(px>r.left&&px<r.right&&py>r.top&&py<r.bottom)hit=id;
   });
