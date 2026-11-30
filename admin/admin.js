@@ -163,7 +163,7 @@ PANELS.schedule=function(body){
 PANELS.news=function(body){
   var list=clone(cur.news||[]);
   body.appendChild(h('div',{class:'card'},h('h2',{text:'お知らせ'}),
-    h('p',{class:'note',text:'ホームに出る文章です。新しいものが上に出ます。'})));
+    h('p',{class:'note',text:'ホームに出る文章です。新しいものが上に出ます。長い文章でも、表示は自動で調整されるので大丈夫です(120文字まで)。'})));
   var add=h('div',{class:'card'});
   var date=h('input',{type:'text',value:today(),maxlength:'12'});
   var text=h('textarea',{rows:'3',maxlength:'120',placeholder:'お知らせの文章(120文字まで)'});
