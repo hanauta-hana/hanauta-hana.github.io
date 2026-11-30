@@ -62,7 +62,7 @@ body.on-room main{padding:0;max-width:none}
 body.on-room footer.foot{visibility:hidden}
 #page-room.active{position:fixed;inset:0;z-index:2;display:block;animation:none}
 #page-room .rm-scene{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,480px);max-width:none;height:auto;aspect-ratio:auto;margin:0;transform:translateX(-50%);border-radius:0;box-shadow:0 0 40px rgba(220,110,150,.25)}
-body.on-room header.top{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;right:auto;z-index:20;margin:0!important;padding:0!important;width:auto!important;text-align:left}
+body.on-room header.top{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(env(safe-area-inset-left,0px) + 20px);right:auto;z-index:20;margin:0!important;padding:0!important;width:auto!important;text-align:left}
 body.on-room header.top .logo-wrap{margin:0}
 body.on-room header.top .logo{width:118px;max-width:none;margin:0;filter:drop-shadow(0 2px 5px rgba(180,60,100,.35))}
 #page-room .rm-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);margin:0;padding:6px 14px;background:rgba(255,255,255,.78);border-radius:14px;font-size:11px;line-height:1.6;color:#9a5a72;text-align:center;pointer-events:none;z-index:6;white-space:nowrap}
@@ -176,7 +176,9 @@ body.on-room header.top .logo{width:118px;max-width:none;margin:0;filter:drop-sh
 
 /* 拡大中: 選択画面を下に出して、拡大した家具が見えるようにする */
 #rm-scene.zoomed #rm-chibi,#rm-scene.zoomed .rm-item::after{opacity:0!important;transition:opacity .2s}
-#rm-go,#rm-play,#rm-sns{align-items:flex-end!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px)!important;background:rgba(120,50,80,.14)!important}
+#rm-go,#rm-play,#rm-sns{z-index:60!important;align-items:center!important;padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 70px)!important;background:rgba(120,50,80,.14)!important}
+#rm-go .rm-box,#rm-play .rm-box,#rm-sns .rm-box{max-height:calc(100dvh - 120px);overflow:auto}
+#rm-menu{z-index:60}
 
 /* 夜: 濃いめのピンク(紫にしない) */
 #page-room .rm-scene.night{background:
