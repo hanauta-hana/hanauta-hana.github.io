@@ -56,6 +56,11 @@ document.querySelectorAll('#page-room .rm-item[data-act]').forEach(function(b){
 var pm=document.getElementById('rm-play');
 pm.addEventListener('click',function(e){if(e.target===pm||e.target.classList.contains('x')){pm.classList.remove('on');return}var g=e.target.closest('[data-go]');if(g){pm.classList.remove('on');go(g.dataset.go)}});
 document.getElementById('rm-sns').addEventListener('click',function(e){if(e.target===this||e.target.classList.contains('x'))this.classList.remove('on')});
+/* ---- 案内ラベル: 最初だけ表示、背景タップでまた表示 ---- */
+var labTm;function showLabels(ms){scene.classList.add('showlab');clearTimeout(labTm);labTm=setTimeout(function(){scene.classList.remove('showlab')},ms||5000)}
+showLabels(6000);
+var cvs=document.getElementById('rm-canvas');if(cvs)cvs.addEventListener('click',function(){showLabels(5000)});
+document.getElementById('page-room').addEventListener('click',function(e){if(e.target===scene)showLabels(5000)});
 /* ---- メニュー(右上)と情報の帯 ---- */
 var mn=document.getElementById('rm-menu');
 document.getElementById('rm-menubtn').addEventListener('click',function(){disarm();mn.classList.add('on')});
