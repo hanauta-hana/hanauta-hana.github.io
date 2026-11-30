@@ -80,11 +80,25 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
  <button class="rm-item" id="rm-phone" data-act="contact" aria-label="お問い合わせ"></button>
  <button class="rm-item" id="rm-board" data-act="news" aria-label="お知らせ"></button>
  <button class="rm-item" id="rm-chibi"><img src="img/room-chibi.png" alt="はなちゃん"></button>
+ <button class="rm-menubtn" id="rm-menubtn" type="button" aria-label="メニュー"><i></i><i></i><i></i></button>
+ <button class="rm-band" id="rm-band" type="button"><em>NEW</em><span id="rm-band-t">お知らせを読みこみ中…</span></button>
  <div class="rm-tag" id="rm-tag"></div>
  <div class="rm-info" id="rm-info"><b id="rm-info-t">お部屋をさんぽしてね</b><span id="rm-info-d">家具をタップすると、行き先がここに出るよ</span></div>
 </div>
   <div class="rm-hint" id="rm-hint"><p>家具をタップすると、行き先が出るよ。</p><p>もう1回タップすると、そのページへ行くよ。</p><p>ねこのはなちゃんは、つまんで動かせるよ。</p><p class="rm-hint-ok">タップしてはじめる</p></div>
 </section>
+<div id="rm-menu" class="rm-modal" role="dialog" aria-label="メニュー"><div class="rm-box">
+  <h3>メニュー</h3>
+  <button class="btn big" type="button" data-go="top">はなのページ</button>
+  <button class="btn big" type="button" data-go="news">お知らせ</button>
+  <button class="btn big" type="button" data-go="week">今週の配信予定</button>
+  <button class="btn big" type="button" data-go="gallery">ギャラリー</button>
+  <button class="btn big" type="button" data-go="profile">プロフィール</button>
+  <button class="btn big" type="button" data-go="play">あそぶ</button>
+  <button class="btn big" type="button" data-go="contact">お問い合わせ</button>
+  <button class="btn big" type="button" data-go="sns">外部リンク</button>
+  <button class="btn ghost x" type="button">とじる</button>
+</div></div>
 <div id="rm-play" class="rm-modal" role="dialog" aria-label="あそぶ"><div class="rm-box">
   <h3>あそぶ</h3>
   <button class="btn big" type="button" data-go="omikuji">おみくじをひく</button>

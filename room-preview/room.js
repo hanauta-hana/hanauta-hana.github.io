@@ -52,6 +52,20 @@ document.querySelectorAll('#page-room .rm-item[data-act]').forEach(function(b){
 var pm=document.getElementById('rm-play');
 pm.addEventListener('click',function(e){if(e.target===pm||e.target.classList.contains('x')){pm.classList.remove('on');return}var g=e.target.closest('[data-go]');if(g){pm.classList.remove('on');go(g.dataset.go)}});
 document.getElementById('rm-sns').addEventListener('click',function(e){if(e.target===this||e.target.classList.contains('x'))this.classList.remove('on')});
+/* ---- メニュー(右上)と情報の帯 ---- */
+var mn=document.getElementById('rm-menu');
+document.getElementById('rm-menubtn').addEventListener('click',function(){disarm();mn.classList.add('on')});
+mn.addEventListener('click',function(e){if(e.target===mn||e.target.classList.contains('x')){mn.classList.remove('on');return}var g=e.target.closest('[data-go]');if(g){mn.classList.remove('on');go(g.dataset.go)}});
+var band=document.getElementById('rm-band'),bandT=document.getElementById('rm-band-t'),bandI=0,bandAct='news';
+function bandItems(){
+  var a=[],n=document.querySelector('#news li'),t=document.querySelector('#week li.today');
+  if(n&&n.textContent.trim()&&!/いまはお知らせはありません/.test(n.textContent)){var tm=n.querySelector('time');a.push({k:'news',l:'NEW',t:(tm?tm.textContent+' ':'')+n.textContent.replace(tm?tm.textContent:'','').trim()})}
+  if(t){var sl=t.querySelectorAll('.slot');var s=sl.length?Array.prototype.map.call(sl,function(x){return x.querySelector('.t').textContent+' '+x.querySelector('.n').firstChild.textContent.trim()}).join(' / '):'今日は配信おやすみ';a.push({k:'week',l:'TODAY',t:s})}
+  return a;
+}
+function bandShow(){var a=bandItems();if(!a.length){band.style.visibility='hidden';return}band.style.visibility='';var it=a[bandI++%a.length];band.classList.add('swap');setTimeout(function(){band.querySelector('em').textContent=it.l;bandT.textContent=it.t;bandAct=it.k;band.classList.remove('swap')},180)}
+band.addEventListener('click',function(){disarm();go(bandAct)});
+setTimeout(bandShow,600);setInterval(bandShow,4500);
 /* ---- 電気のオンオフ ---- */
 document.getElementById('rm-light').addEventListener('click',function(){
   disarm();
