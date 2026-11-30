@@ -2,13 +2,15 @@
 (function(){
 var scene=document.getElementById('rm-scene'); if(!scene) return;
 var tag=document.getElementById('rm-tag'),tm;
-function say(el,text){
+function say(el,text,ms){
   var s=scene.getBoundingClientRect(),r=el.getBoundingClientRect();
   tag.textContent=text;
-  tag.style.left=(r.left-s.left+r.width/2)+'px';
+  var cx=r.left-s.left+r.width/2,half=tag.offsetWidth/2+8;
+  cx=Math.max(half,Math.min(s.width-half,cx));
+  tag.style.left=cx+'px';
   tag.style.top=(r.top-s.top+r.height*0.12)+'px';
   tag.classList.remove('show');void tag.offsetWidth;tag.classList.add('show');
-  clearTimeout(tm);tm=setTimeout(function(){tag.classList.remove('show')},1800);
+  clearTimeout(tm);tm=setTimeout(function(){tag.classList.remove('show')},ms||1800);
   el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
 }
 /* ---- カレンダー(見た日の月に合わせて日付を描く) ---- */
@@ -37,15 +39,22 @@ function go(act){
   if(act==='contact'){var b=document.querySelector('[data-seg=contact]');if(b)b.click()}
   if(t[1]&&act!=='contact'){setTimeout(function(){var e=document.querySelector(t[1]);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},120)}
 }
-var msg={top:'はなのページへにゃ♪',sns:'お外へ出るにゃ',week:'予定を見にいくにゃ',gallery:'ギャラリーにゃ♪',profile:'はなのこと、教えるにゃ',contact:'お手紙にゃ♡'};
+var dest={top:'はなのページ',sns:'配信・SNS',week:'今週の配信予定',gallery:'ギャラリー',profile:'プロフィール',contact:'お問い合わせ'};
+var armed=null,armTm;
+function disarm(){if(armed){armed.classList.remove('armed');armed=null}clearTimeout(armTm)}
 document.querySelectorAll('#page-room .rm-item[data-act]').forEach(function(b){
   b.addEventListener('click',function(){
-    var a=b.dataset.act;say(b,msg[a]);setTimeout(function(){go(a)},650);
+    var a=b.dataset.act;
+    if(armed===b){disarm();tag.classList.remove('show');go(a);return}
+    disarm();armed=b;b.classList.add('armed');
+    say(b,dest[a]+'へ行く？ もう1回タップ',3200);
+    armTm=setTimeout(disarm,3200);
   });
 });
 document.getElementById('rm-sns').addEventListener('click',function(e){if(e.target===this||e.target.classList.contains('x'))this.classList.remove('on')});
 /* ---- 電気のオンオフ ---- */
 document.getElementById('rm-light').addEventListener('click',function(){
+  disarm();
   var n=scene.classList.toggle('night');
   say(this,n?'おやすみにゃ…':'ぱっ！まぶしいにゃ');
 });
@@ -74,6 +83,7 @@ function placeLine(){
 }
 var dr=null,moved=false;
 cb.addEventListener('pointerdown',function(e){
+  disarm();
   var s=scene.getBoundingClientRect(),r=cb.getBoundingClientRect();
   dr={ox:e.clientX-r.left,oy:e.clientY-r.top,sx:e.clientX,sy:e.clientY,sw:s.width,sh:s.height,sl:s.left,st:s.top,w:r.width,h:r.height};
   moved=false;cb.setPointerCapture(e.pointerId);

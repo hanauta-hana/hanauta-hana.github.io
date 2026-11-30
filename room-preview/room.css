@@ -52,3 +52,7 @@ body.on-room .tabbar{display:none}
 #rm-sns .btn{width:100%;box-sizing:border-box;margin:0;font:inherit;font-weight:700;font-size:15px;line-height:1.4;cursor:pointer}
 #rm-sns .btn.big{font-size:16px}
 #rm-sns .btn .ei{display:inline-block;vertical-align:-3px;margin-right:4px}
+
+#page-room .rm-item.armed{animation:rmarm .9s ease-in-out infinite}
+@keyframes rmarm{50%{transform:scale(1.05)}}
+#page-room .rm-item.armed img,#page-room .rm-item.armed svg{filter:drop-shadow(0 0 6px #ff7fa6) drop-shadow(0 0 2px #fff)}
