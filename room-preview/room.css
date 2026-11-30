@@ -209,3 +209,12 @@ body.on-room .rm-menubtn-fix{display:none}
 #page-room .rm-band span i{font-style:normal;display:inline-block;white-space:nowrap}
 #page-room .rm-band span.mq i{animation:rmmq 3.4s ease-in-out .5s 1 both}
 @keyframes rmmq{from{transform:translateX(0)}to{transform:translateX(var(--mq))}}
+
+/* ぷっくりボタン（選択ウィンドウ・メニュー） */
+#rm-go .btn,#rm-play .btn,#rm-sns .btn,#rm-menu .btn{position:relative;overflow:hidden;border:2px solid #fff;padding:13px 18px;background:linear-gradient(180deg,#ffc6dc 0%,#f58db4 55%,#ea74a2 100%);color:#fff;text-shadow:0 1px 1px rgba(170,40,90,.45);box-shadow:0 5px 0 #cf5e8d,0 8px 14px rgba(200,70,120,.35),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 6px rgba(200,60,110,.25)}
+#rm-go .btn::before,#rm-play .btn::before,#rm-sns .btn::before,#rm-menu .btn::before{content:"";position:absolute;left:12px;right:12px;top:3px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0));pointer-events:none}
+#rm-go .btn:active,#rm-play .btn:active,#rm-sns .btn:active,#rm-menu .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #cf5e8d,0 2px 6px rgba(200,70,120,.3),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 4px rgba(200,60,110,.25)}
+#rm-go .btn.ghost,#rm-play .btn.ghost,#rm-sns .btn.ghost,#rm-menu .btn.ghost{background:linear-gradient(180deg,#fff 0%,#e9faf4 100%);border:2px solid #9fdcca;color:#3f9a85;text-shadow:none;box-shadow:0 4px 0 #9fdcca,0 7px 12px rgba(80,170,150,.22),inset 0 2px 0 #fff}
+#rm-go .btn.ghost::before,#rm-play .btn.ghost::before,#rm-sns .btn.ghost::before,#rm-menu .btn.ghost::before{display:none}
+#rm-go .btn.ghost:active,#rm-play .btn.ghost:active,#rm-sns .btn.ghost:active,#rm-menu .btn.ghost:active{box-shadow:0 1px 0 #9fdcca,inset 0 2px 0 #fff}
+#rm-go .rm-box,#rm-play .rm-box,#rm-sns .rm-box,#rm-menu .rm-box{gap:13px;background:linear-gradient(180deg,#fff 0%,#fff6fa 100%);border:3px solid #fcd5e3}
