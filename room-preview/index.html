@@ -70,27 +70,27 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
 <!-- ================= ROOM ================= -->
 <section class="page" id="page-room" aria-label="お部屋">
   <div class="rm-scene" id="rm-scene">
- <div id="rm-dark"></div>
- <div class="rm-wall"></div><div class="rm-rail"></div><div class="rm-floor"></div><img class="rm-floorimg" src="img/room-floor.svg" alt="">
- <button class="rm-item" id="rm-window" data-act="sns"><img src="img/room-window.svg" alt="窓"></button>
- <button class="rm-item" id="rm-calendar" data-act="week"><svg id="rm-calsvg" viewBox="17 10 107 120" xmlns="http://www.w3.org/2000/svg" aria-label="カレンダー"> <g> <path fill="#E4E4E4" d="M19.035,124.089c-0.102,0.949-0.214,1.682-0.337,2.171c0.324-0.112,10.166,1.227,38.004,1.227c0.243-0.312,25.277,0,25.277,0s36.359,0.1,41.294-0.954c0.084,0.021-0.005-0.352-0.186-1.949c-5.073,1.386-11.533,0.973-11.533,0.973s-55.088-0.321-55.344,0C33.592,125.556,22.783,124.497,19.035,124.089z M18.695,126.272l0.002-0.013C18.687,126.262,18.687,126.268,18.695,126.272z"/> <path fill="#EBEBEB" d="M17.735,122.52c-0.105,0.949-0.22,1.683-0.346,2.171c0.332-0.112,10.42,1.227,38.953,1.227c0.251-0.311,25.91,0,25.91,0s37.267,0.1,42.327-0.955c0.083,0.021-0.005-0.35-0.191-1.948c-5.201,1.387-11.823,0.974-11.823,0.974s-56.463-0.322-56.725,0C32.658,123.987,21.577,122.928,17.735,122.52z M17.387,124.704l0.002-0.014C17.379,124.693,17.379,124.698,17.387,124.704z"/> <path fill="#F1F1F1" d="M17.918,21.043c0.112,11.403,0.832,93.709-1.839,101.725c0.338-0.073,10.25,1.32,39.749,1.32c0.261-0.262,56.753,0,56.753,0s7.726,0.393,13.043-1.091c0.434,0.087-2.807-6.94-2.844-101.955H17.918z M16.074,122.781l0.005-0.013C16.066,122.771,16.066,122.776,16.074,122.781z"/> <path fill="#E87BA0" d="M17.7,14.2c-0.2,0-0.4,0.2-0.4,0.4v6.1 c0,0.2,0.2,0.4,0.4,0.4h105.2c0.2,0,0.4-0.2,0.4-0.4V14.6c0-0.2-0.2-0.4-0.4-0.4H17.7z M68.9,17.6c0-0.8,0.6-1.4,1.4-1.4c0.8,0,1.4,0.6,1.4,1.4s-0.6,1.4-1.4,1.4 C69.5,19.1,68.9,18.4,68.9,17.6z"/>              </g> <g id="rm-calbody"></g></svg></button>
- <button class="rm-item" id="rm-frame" data-act="top" aria-label="はなのページ"><svg viewBox="6 22 130 98" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="rmfc"><rect x="17.48" y="33.907" width="106.771" height="73.918"/></clipPath></defs><rect x="6.529" y="22.956" width="128.673" height="95.821" fill="#E58FA8"/><rect x="12.552" y="28.979" width="116.627" height="83.774" fill="#FFE6EE"/><rect x="17.48" y="33.907" width="106.771" height="73.918" fill="#F3F3F3"/><image href="img/hero-bg.webp" x="17.48" y="33.907" width="106.771" height="73.918" preserveAspectRatio="xMidYMin slice" clip-path="url(#rmfc)"/></svg></button>
- <button class="rm-item" id="rm-light" aria-label="電気"><img src="img/room-light.svg" alt="照明"></button>
- <button class="rm-item" id="rm-tansu" data-act="gallery"><img src="img/room-tansu.svg" alt="タンス"></button>
- <button class="rm-item" id="rm-bed" data-act="profile"><img src="img/room-bed.svg" alt="ベッド"></button>
- <button class="rm-item" id="rm-table" tabindex="-1" aria-hidden="true"><img src="img/room-table.svg" alt="テーブル"></button>
- <button class="rm-item" id="rm-table2" tabindex="-1" aria-hidden="true"><img src="img/room-table.svg" alt="テーブル"></button>
-
- <button class="rm-item" id="rm-omikuji" data-act="omikuji" aria-label="おみくじ"><img src="img/room-omikuji.svg" alt="おみくじ"></button>
- <button class="rm-item" id="rm-stamp" data-act="stamp" aria-label="スタンプ"><img src="img/room-stampcard.svg" alt="スタンプカード"></button>
- <button class="rm-item" id="rm-phone" data-act="contact" aria-label="お問い合わせ"><img src="img/room-phone.svg" alt="黒電話"></button>
- <button class="rm-item" id="rm-letter" data-act="msg" aria-label="メッセージ"><img src="img/room-letter.svg" alt="手紙"></button>
- <button class="rm-item" id="rm-board" data-act="news" aria-label="お知らせ"><img src="img/room-board.svg" alt="掲示板"></button>
+ <button class="rm-item" id="rm-window" data-act="sns" aria-label="外部リンク"></button>
+ <button class="rm-item" id="rm-calendar" data-act="week" aria-label="今週の配信予定"></button>
+ <button class="rm-item" id="rm-frame" data-act="top" aria-label="はなのページ"></button>
+ <button class="rm-item" id="rm-light" aria-label="電気"></button>
+ <button class="rm-item" id="rm-tansu" data-act="gallery" aria-label="ギャラリー"></button>
+ <button class="rm-item" id="rm-bed" data-act="profile" aria-label="プロフィール"></button>
+ <button class="rm-item" id="rm-yarn" data-act="play" aria-label="あそぶ"></button>
+ <button class="rm-item" id="rm-phone" data-act="contact" aria-label="お問い合わせ"></button>
+ <button class="rm-item" id="rm-board" data-act="news" aria-label="お知らせ"></button>
  <button class="rm-item" id="rm-chibi"><img src="img/room-chibi.png" alt="はなちゃん"></button>
  <div class="rm-tag" id="rm-tag"></div>
 </div>
   <div class="rm-hint" id="rm-hint"><p>家具をタップすると、行き先が出るよ。</p><p>もう1回タップすると、そのページへ行くよ。</p><p>ねこのはなちゃんは、つまんで動かせるよ。</p><p class="rm-hint-ok">タップしてはじめる</p></div>
 </section>
+<div id="rm-play" class="rm-modal" role="dialog" aria-label="あそぶ"><div class="rm-box">
+  <h3>あそぶ</h3>
+  <button class="btn big" type="button" data-go="omikuji">おみくじをひく</button>
+  <button class="btn big" type="button" data-go="stamp">スタンプをあつめる</button>
+  <button class="btn big" type="button" data-go="msg">メッセージをおくる</button>
+  <button class="btn ghost x" type="button">とじる</button>
+</div></div>
 <div id="rm-sns" role="dialog" aria-label="外部リンク"><div class="rm-box">
   <h3>外部リンク</h3>
   <a class="btn big" href="https://www.mirrativ.com/user/155617998" target="_blank" rel="noopener"><img class="ei" src="img/ico-sakura.png" alt=""> Mirrativで配信を見る</a>
@@ -216,7 +216,7 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
   <details class="credit">
     <summary>クレジット</summary>
     <dl>
-      <dt>素材</dt><dd><a href="https://tsukatte.com/" target="_blank" rel="noopener">ツカッテ</a>（リボン・花びら・ハート・月・スタンプの花と桜の木）<br><a href="https://illustimage.com/" target="_blank" rel="noopener">イラストイメージ</a>（桜・ふきだし）<br><a href="https://free-icons.net/" target="_blank" rel="noopener">フリーアイコンズ</a>（ホーム・封筒・ゲーム機・お部屋の家具・床・カレンダー・額縁・おみくじ・スタンプカード・手紙・黒電話・掲示板）</dd>
+      <dt>素材</dt><dd><a href="https://tsukatte.com/" target="_blank" rel="noopener">ツカッテ</a>（リボン・花びら・ハート・月・スタンプの花と桜の木・お部屋の毛糸玉）<br><a href="https://illustimage.com/" target="_blank" rel="noopener">イラストイメージ</a>（桜・ふきだし）<br><a href="https://free-icons.net/" target="_blank" rel="noopener">フリーアイコンズ</a>（ホーム・封筒・ゲーム機・お部屋の掲示板）<br><a href="https://kenney.nl/assets/furniture-kit" target="_blank" rel="noopener">Kenney</a>（お部屋の3D家具：ベッド・机・本棚・椅子・ラグ・ランプ・植木・ノートPC）</dd>
       <dt>文字</dt><dd><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></dd>
       <dt>運営</dt><dd>花詩 はな</dd>
       <dt>制作</dt><dd>イロハミント（湊音ヒロ）</dd>
@@ -235,6 +235,7 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
 <script src="intro.js?v=202611282055"></script>
 <script src="api.js?v=202611282055"></script>
 <script src="app.js?v=202611282055"></script>
+<script src="room3d.js"></script>
 <script src="room.js"></script>
 </body>
 </html>

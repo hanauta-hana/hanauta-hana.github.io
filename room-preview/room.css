@@ -72,10 +72,30 @@ body.on-room header.top .logo{width:92px;max-width:none;margin:0;filter:drop-sha
 #page-room .rm-hint.gone{opacity:0;pointer-events:none}
 #page-room .rm-hint .rm-hint-ok{margin-top:6px;font-weight:700;color:#d6457a}
 
-#page-room #rm-table2{left:5%;top:76%;width:34%}
-#page-room #rm-omikuji{left:9%;top:73.6%;width:15%;z-index:3}
-#page-room #rm-stamp{left:23%;top:72%;width:17%;z-index:3}
 #page-room #rm-phone{right:3.5%;top:59.8%;width:19%;z-index:3}
-#page-room #rm-letter{right:23%;top:62.4%;width:10.5%;z-index:3}
 
 #page-room #rm-board{left:5%;top:30%;width:30%;z-index:2}
+
+#rm-play{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(120,50,80,.35)}
+#rm-play.on{display:flex}
+#rm-play h3{margin:0 0 10px;text-align:center;font-size:15px;color:#d6457a}
+#rm-play .rm-box{width:min(340px,100%);box-sizing:border-box;background:#fff;border-radius:22px;padding:20px 18px 18px;box-shadow:0 10px 30px rgba(180,60,100,.3);display:flex;flex-direction:column;gap:10px}
+#rm-play h3{margin:0 0 4px;text-align:center;font-size:16px;color:#d6457a;font-family:inherit}
+#rm-play .btn{width:100%;box-sizing:border-box;margin:0;font:inherit;font-weight:700;font-size:15px;line-height:1.4;cursor:pointer}
+#rm-play .btn.big{font-size:16px}
+#rm-play .btn .ei{display:inline-block;vertical-align:-3px;margin-right:4px}
+#page-room #rm-yarn{left:12%;top:80%;width:15%;z-index:3}
+
+/* ---- 3Dのお部屋 ---- */
+#page-room .rm-scene{left:0;width:100%;max-width:none;transform:none;box-shadow:none;background:#ffdbe6;overflow:hidden}
+#rm-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+#page-room .rm-item{background:transparent;-webkit-tap-highlight-color:transparent;border-radius:14px;animation:none;transform:none}
+#page-room #rm-light{animation:none;transform:none}
+#page-room .rm-item:active{transform:none}
+#page-room .rm-item.pop{animation:none}
+#page-room .rm-item.armed{animation:rmglow .9s ease-in-out infinite;box-shadow:0 0 0 3px #ff9ab8,0 0 16px 4px rgba(255,127,166,.7);background:rgba(255,255,255,.18)}
+@keyframes rmglow{50%{box-shadow:0 0 0 3px #ff7fa6,0 0 24px 8px rgba(255,127,166,.9)}}
+#page-room #rm-chibi{z-index:10;position:absolute;left:0;top:0;width:30%;animation:none}
+#page-room #rm-chibi img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(150,60,90,.25))}
+#page-room #rm-chibi.drag{transform:translateY(-3%)}
+#page-room .rm-tag{z-index:12}
