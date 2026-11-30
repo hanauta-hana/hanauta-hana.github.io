@@ -38,12 +38,16 @@ var desc={top:'はなちゃんのトップページ。立ち絵が見られる�
 var infoT=document.getElementById('rm-info-t'),infoD=document.getElementById('rm-info-d'),infoEl=document.getElementById('rm-info'),infoTm;
 function info(t,d){infoT.textContent=t;infoD.textContent=d;infoEl.classList.add('on')}
 function infoOff(){infoEl.classList.remove('on');infoT.textContent='お部屋をさんぽしてね';infoD.textContent='家具をタップすると、行き先がここに出るよ'}
+var goM=document.getElementById('rm-go'),goB=document.getElementById('rm-go-b'),goT=document.getElementById('rm-go-t'),goAct=null;
+var goLab={top:['はなちゃんのページ','はなちゃんのページを見る'],news:['お知らせ','お知らせを見る'],week:['今週の配信予定','配信予定を見る'],gallery:['ギャラリー','ギャラリーを見る'],profile:['プロフィール','プロフィールを見る'],contact:['お問い合わせ','お問い合わせをひらく']};
+function openGo(a){if(!goLab[a]){go(a);return}goAct=a;goT.textContent=goLab[a][0];goB.textContent=goLab[a][1];goM.classList.add('on')}
+goM.addEventListener('click',function(e){if(e.target===goM||e.target.classList.contains('x')){goM.classList.remove('on');return}if(e.target===goB){goM.classList.remove('on');go(goAct)}});
 var armed=null,armTm;
 function disarm(){if(armed){armed.classList.remove('armed');armed=null;infoOff()}clearTimeout(armTm)}
 document.querySelectorAll('#page-room .rm-item[data-act]').forEach(function(b){
   b.addEventListener('click',function(){
     var a=b.dataset.act;
-    if(armed===b){disarm();tag.classList.remove('show');go(a);return}
+    if(armed===b){disarm();tag.classList.remove('show');openGo(a);return}
     disarm();armed=b;b.classList.add('armed');
     info(dest[a]+'へ行く？','もう1回タップで移動 ／ '+(desc[a]||''));
     armTm=setTimeout(disarm,3200);

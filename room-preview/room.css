@@ -157,3 +157,9 @@ body.on-room header.top .logo{width:92px;max-width:none;margin:0;filter:drop-sha
 #page-room #rm-tansu{--ly:100%}
 #page-room #rm-window{--ly:40%}
 #page-room #rm-board{--ly:78%}#page-room #rm-phone{--ly:42%}
+
+#rm-go{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(120,50,80,.35)}
+#rm-go.on{display:flex}
+#rm-go .rm-box{width:min(340px,100%);box-sizing:border-box;background:#fff;border-radius:22px;padding:20px 18px 18px;box-shadow:0 10px 30px rgba(180,60,100,.3);display:flex;flex-direction:column;gap:10px}
+#rm-go h3{margin:0 0 4px;text-align:center;font-size:16px;color:#d6457a;font-family:inherit}
+#rm-go .btn{width:100%;box-sizing:border-box;margin:0;font:inherit;font-weight:700;font-size:16px;line-height:1.4;cursor:pointer}
