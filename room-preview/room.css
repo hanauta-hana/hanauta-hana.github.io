@@ -166,3 +166,7 @@ body.on-room header.top .logo{width:92px;max-width:none;margin:0;filter:drop-sha
 /* 案内ラベルは最初の数秒だけ表示(背景をタップするとまた出る) */
 #page-room .rm-item::after{transition:opacity .6s}
 #page-room #rm-scene:not(.showlab) .rm-item::after{opacity:0!important;animation:none}
+/* 1回目のタップ: その家具の名前ラベルを出す */
+#page-room #rm-scene .rm-item.armed::after{opacity:1!important}
+#page-room #rm-scene .rm-item.armed:not(#rm-yarn)::after{animation:rmhop2 1.2s ease-in-out infinite}
+#page-room #rm-scene #rm-yarn.armed::after{animation:rmhop 1.2s ease-in-out infinite}
