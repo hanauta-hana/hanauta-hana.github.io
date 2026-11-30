@@ -29,7 +29,7 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
 <meta property="og:description" content="毎日17:30と22:00に雑談配信。おみくじ・スタンプカードもあるよ🌸">
 <meta property="og:image" content="img/icon-512.png">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="style.css?v=202611282055"><link rel="stylesheet" href="room.css?v=202611302140">
+<link rel="stylesheet" href="style.css?v=202611282055"><link rel="stylesheet" href="room.css?v=202611302300">
 </head>
 <body>
 <div class="petals" id="petals" aria-hidden="true"></div>
@@ -75,9 +75,10 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
  <button class="rm-item" id="rm-frame" data-lab="額・はなのページ" data-act="top" aria-label="はなのページ"></button>
  <button class="rm-item" id="rm-light" data-lab="ランプ・でんき" aria-label="電気"></button>
  <button class="rm-item" id="rm-tansu" data-lab="本棚・ギャラリー" data-act="gallery" aria-label="ギャラリー"></button>
- <button class="rm-item" id="rm-bed" data-lab="ベッド・プロフィール" data-act="profile" aria-label="プロフィール"></button>
+ <button class="rm-item" id="rm-bed" data-lab="ベッド・おやすみ" data-act="sleep" aria-label="おやすみ"></button>
+ <button class="rm-item" id="rm-post" data-lab="郵便受け・メッセージ" data-act="post" aria-label="郵便受け"></button>
  <button class="rm-item" id="rm-yarn" data-act="play" aria-label="あそぶ"></button>
- <button class="rm-item" id="rm-phone" data-lab="机・お問い合わせ" data-act="contact" aria-label="お問い合わせ"></button>
+ <button class="rm-item" id="rm-phone" data-lab="机・プロフィール" data-act="profile" aria-label="プロフィール"></button>
  <button class="rm-item" id="rm-board" data-lab="掲示板・お知らせ" data-act="news" aria-label="お知らせ"></button>
  <button class="rm-item" id="rm-chibi"><img src="img/room-chibi.png" alt="はな"></button>
  <button class="rm-menubtn" id="rm-menubtn" type="button" aria-label="メニュー"><i></i><i></i><i></i></button>
@@ -90,6 +91,7 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
 <div id="rm-go" class="rm-modal" role="dialog" aria-label="行き先"><div class="rm-box">
   <h3 id="rm-go-t">ページ</h3>
   <button class="btn big" type="button" id="rm-go-b">ひらく</button>
+  <button class="btn big" type="button" id="rm-go-b2" style="display:none">お問い合わせをひらく</button>
   <button class="btn ghost x" type="button">とじる</button>
 </div></div>
 <div id="rm-menu" class="rm-modal" role="dialog" aria-label="メニュー"><div class="rm-box">
@@ -236,7 +238,7 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
   <details class="credit">
     <summary>クレジット</summary>
     <dl>
-      <dt>素材</dt><dd><a href="https://tsukatte.com/" target="_blank" rel="noopener">ツカッテ</a>（リボン・花びら・ハート・月・スタンプの花と桜の木・お部屋の毛糸玉）<br><a href="https://illustimage.com/" target="_blank" rel="noopener">イラストイメージ</a>（桜・ふきだし）<br><a href="https://free-icons.net/" target="_blank" rel="noopener">フリーアイコンズ</a>（ホーム・封筒・ゲーム機・お部屋の掲示板）<br><a href="https://kenney.nl/assets/furniture-kit" target="_blank" rel="noopener">Kenney</a>（お部屋の3D家具：ベッド・机・本棚・椅子・ラグ・ランプ・植木・ノートPC）</dd>
+      <dt>素材</dt><dd><a href="https://tsukatte.com/" target="_blank" rel="noopener">ツカッテ</a>（リボン・花びら・ハート・月・スタンプの花と桜の木・お部屋の毛糸玉）<br><a href="https://illustimage.com/" target="_blank" rel="noopener">イラストイメージ</a>（桜・ふきだし）<br><a href="https://free-icons.net/" target="_blank" rel="noopener">フリーアイコンズ</a>（ホーム・封筒・ゲーム機・お部屋の掲示板・お部屋の郵便ポスト）<br><a href="https://kenney.nl/assets/furniture-kit" target="_blank" rel="noopener">Kenney</a>（お部屋の3D家具：ベッド・机・本棚・椅子・ラグ・ランプ・植木・ノートPC）</dd>
       <dt>文字</dt><dd><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></dd>
       <dt>運営</dt><dd>花詩 はな</dd>
       <dt>制作</dt><dd>イロハミント（湊音ヒロ）</dd>
@@ -255,7 +257,7 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
 <script src="intro.js?v=202611282055"></script>
 <script src="api.js?v=202611282055"></script>
 <script src="app.js?v=202611282055"></script>
-<script src="room3d.js?v=202611302215"></script>
-<script src="room.js?v=202611302125"></script>
+<script src="room3d.js?v=202611302300"></script>
+<script src="room.js?v=202611302300"></script>
 </body>
 </html>

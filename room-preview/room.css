@@ -184,3 +184,4 @@ body.on-room header.top .logo{width:118px;max-width:none;margin:0;filter:drop-sh
  radial-gradient(circle,rgba(255,225,238,.35) 0 5px,transparent 6px) 0 0/44px 44px,
  radial-gradient(circle,rgba(255,150,190,.3) 0 4px,transparent 5px) 22px 22px/44px 44px,
  linear-gradient(180deg,#b5587f,#cf7a9f 45%,#b5587f)}
+#page-room #rm-post{--ly:112%}
