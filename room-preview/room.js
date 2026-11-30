@@ -34,14 +34,14 @@ function go(act){
   if(PL[act]){var b=document.querySelector(t[1]);if(b)b.click()}
   if(t[1]&&!PL[act]){setTimeout(function(){var e=document.querySelector(t[1]);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},120)}
 }
-var fname={post:'郵便受け',window:'窓',calendar:'カレンダー',frame:'額',light:'ランプ',tansu:'本棚',bed:'ベッド',phone:'机',board:'掲示板',yarn:'毛糸玉'};
-var dest={sleep:'おやすみ',post:'メッセージ',top:'はなのページ',sns:'外部リンク',play:'あそぶ',week:'今週の配信予定',gallery:'ギャラリー',profile:'プロフィール',contact:'お問い合わせ',omikuji:'おみくじ',stamp:'スタンプ',msg:'メッセージ',news:'お知らせ'};
-var desc={sleep:'お部屋を夜にしたり、昼にもどしたりできるよ',post:'メッセージとお問い合わせを送れるよ',top:'はなのトップページ。立ち絵が見られるよ',sns:'配信やSNSなど、外のリンクがまとまっているよ',play:'おみくじ・スタンプ・メッセージで遊べるよ',week:'今週の配信予定をチェックできるよ',gallery:'イラストやギャラリーを見られるよ',profile:'はなのプロフィールだよ',contact:'お仕事やご連絡はこちらから',news:'最新のお知らせを見られるよ'};
+var fname={post:'郵便受け',window:'窓',calendar:'カレンダー',frame:'ポスター',light:'ランプ',tansu:'本棚',bed:'ベッド',phone:'机',board:'掲示板',yarn:'毛糸玉'};
+var dest={sleep:'おやすみ',post:'メッセージ',top:'立ち絵',sns:'外部リンク',play:'あそぶ',week:'今週の配信予定',gallery:'ギャラリー',profile:'プロフィール',contact:'お問い合わせ',omikuji:'おみくじ',stamp:'スタンプ',msg:'メッセージ',news:'お知らせ'};
+var desc={sleep:'お部屋を夜にしたり、昼にもどしたりできるよ',post:'メッセージとお問い合わせを送れるよ',top:'はなの立ち絵をじっくり見られるよ',sns:'配信やSNSなど、外のリンクがまとまっているよ',play:'おみくじ・スタンプ・メッセージで遊べるよ',week:'今週の配信予定をチェックできるよ',gallery:'イラストやギャラリーを見られるよ',profile:'はなのプロフィールだよ',contact:'お仕事やご連絡はこちらから',news:'最新のお知らせを見られるよ'};
 var infoT=document.getElementById('rm-info-t'),infoD=document.getElementById('rm-info-d'),infoEl=document.getElementById('rm-info'),infoTm;
 function info(t,d){infoT.textContent=t;infoD.textContent=d;infoEl.classList.add('on')}
 function infoOff(){infoEl.classList.remove('on');infoT.textContent='お部屋をさんぽしてね';infoD.textContent='家具をタップすると、名前と行き先が出るよ'}
 var goM=document.getElementById('rm-go'),goB=document.getElementById('rm-go-b'),goT=document.getElementById('rm-go-t'),goAct=null;
-var goLab={sleep:['おやすみ','おやすみする／おきる'],post:['メッセージ・お問い合わせ','メッセージを送る'],top:['はなのページ','はなのページを見る'],news:['お知らせ','お知らせを見る'],week:['今週の配信予定','配信予定を見る'],gallery:['ギャラリー','ギャラリーを見る'],profile:['プロフィール','プロフィールを見る'],contact:['お問い合わせ','お問い合わせをひらく']};
+var goLab={sleep:['おやすみ','おやすみする／おきる'],post:['メッセージ・お問い合わせ','メッセージを送る'],top:['立ち絵','立ち絵を見る'],news:['お知らせ','お知らせを見る'],week:['今週の配信予定','配信予定を見る'],gallery:['ギャラリー','ギャラリーを見る'],profile:['プロフィール','プロフィールを見る'],contact:['お問い合わせ','お問い合わせをひらく']};
 var goFn='';
 var goB2=document.getElementById('rm-go-b2');
 function openGo(a){if(!goLab[a]){go(a);return}goAct=(a==='post')?'msg':a;goB2.style.display=(a==='post')?'':'none';goT.textContent=(goFn?goFn+'｜':'')+goLab[a][0];goB.textContent=goLab[a][1];goM.classList.add('on')}
