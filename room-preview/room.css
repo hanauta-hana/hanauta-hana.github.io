@@ -185,3 +185,12 @@ body.on-room header.top .logo{width:118px;max-width:none;margin:0;filter:drop-sh
  radial-gradient(circle,rgba(255,150,190,.3) 0 4px,transparent 5px) 22px 22px/44px 44px,
  linear-gradient(180deg,#b5587f,#cf7a9f 45%,#b5587f)}
 #page-room #rm-post{--ly:112%}
+/* 空の色(昼は水色〜ピンク、夜はゆめかわの夕暮れ) */
+#page-room .rm-scene{background:
+ radial-gradient(circle,rgba(255,255,255,.6) 0 5px,transparent 6px) 0 0/44px 44px,
+ radial-gradient(circle,rgba(247,170,198,.22) 0 4px,transparent 5px) 22px 22px/44px 44px,
+ linear-gradient(180deg,#9fd8f6 0%,#c4e6fb 26%,#e9ecfb 50%,#fbdbea 78%,#ffd3e3 100%)}
+#page-room .rm-scene.night{background:
+ radial-gradient(circle,rgba(255,225,238,.3) 0 5px,transparent 6px) 0 0/44px 44px,
+ radial-gradient(circle,rgba(255,150,190,.22) 0 4px,transparent 5px) 22px 22px/44px 44px,
+ linear-gradient(180deg,#6d4a97 0%,#9a5a9e 28%,#c0689a 55%,#b5587f 100%)}
