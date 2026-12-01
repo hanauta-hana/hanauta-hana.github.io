@@ -105,6 +105,8 @@ var cvs=document.getElementById('rm-canvas');
 
 /* ---- メニュー(右上)と情報の帯 ---- */
 var mn=document.getElementById('rm-menu');
+/* クレジット(フッターのものを複製してメニューの一番下に入れる) */
+var cr0=document.querySelector('footer.foot .credit');if(cr0){var cr1=cr0.cloneNode(true);cr1.classList.add('menu-credit');mn.querySelector('.rm-box').appendChild(cr1);cr1.addEventListener('toggle',function(){if(cr1.open)setTimeout(function(){cr1.scrollIntoView({behavior:'smooth',block:'end'})},60)})}
 document.getElementById('rm-menubtn').addEventListener('click',function(){disarm();mn.classList.add('on')});
 document.getElementById('rm-menubtn2').addEventListener('click',function(){mn.classList.add('on')});
 mn.addEventListener('click',function(e){if(e.target===mn||e.target.classList.contains('x')){mn.classList.remove('on');return}var g=e.target.closest('[data-go]');if(g){mn.classList.remove('on');go(g.dataset.go)}});

@@ -272,10 +272,8 @@ body:not(.on-room) .live-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)
 @keyframes fabtw{0%,55%,100%{opacity:0;transform:scale(.2) rotate(0)}70%{opacity:1;transform:scale(1.2) rotate(25deg)}85%{opacity:.9;transform:scale(.8) rotate(45deg)}}
 @media (prefers-reduced-motion:reduce){.live-fab,.live-fab .fab-in::after,.live-fab .fp,.live-fab .fab-sp{animation:none}}
 
-/* ---- お部屋でもクレジットを見られるようにする(最下段の中央、ヒントの下) ---- */
-body.on-room footer.foot{visibility:visible;position:fixed;left:calc(env(safe-area-inset-left,0px) + 6px);bottom:calc(env(safe-area-inset-bottom,0px) - 6px);z-index:7;padding:0}
-body.on-room footer.foot>p,body.on-room footer.foot .refresh-btn{display:none}
-body.on-room footer.foot .credit{margin:0;max-width:none;position:relative}
-body.on-room footer.foot .credit summary{color:#fff;text-shadow:0 1px 3px rgba(120,30,80,.6);font-size:11px;padding:3px 10px;background:none}
-body.on-room footer.foot .credit dl{position:absolute;left:0;bottom:calc(100% + 6px);width:min(86vw,300px);box-sizing:border-box;background:#fff7fb;border:2px solid #fff;box-shadow:0 4px 16px rgba(150,40,90,.3)}
-body.sheet-open footer.foot{visibility:hidden}
+/* ---- メニューの一番下に、さりげなくクレジット ---- */
+#rm-menu .menu-credit{margin:2px 0 0;max-width:none;align-self:stretch}
+#rm-menu .menu-credit summary{padding:4px 6px;font-size:11px;color:#b88aa0}
+#rm-menu .menu-credit dl{margin:4px 0 0;background:#fff7fb;border:1px solid #fcd5e3}
+#rm-menu .rm-box>*{flex:none}
