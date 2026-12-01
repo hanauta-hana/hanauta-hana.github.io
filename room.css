@@ -255,3 +255,20 @@ body.sheet-open .rm-menubtn,body.sheet-open #page-room .rm-menubtn{visibility:hi
 .live-fab:active{transform:translateY(4px);box-shadow:0 1px 0 #cf5e8d,0 2px 6px rgba(200,70,120,.3),inset 0 2px 0 rgba(255,255,255,.5);animation:none}
 @keyframes fabfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 body:not(.on-room) .live-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+
+/* 配信へボタンの演出：光のきらめき・桜ふぶき・まわりのきらきら */
+.live-fab .fab-ic{position:relative;z-index:2;width:28px;height:28px}
+.live-fab .fab-tx{position:relative;z-index:2}
+.live-fab .fab-in{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none;z-index:1}
+.live-fab .fab-in::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:38%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:skewX(-20deg);animation:fabglint 4.6s ease-in-out infinite}
+@keyframes fabglint{0%{left:-60%}22%{left:130%}100%{left:130%}}
+.live-fab .fp{position:absolute;top:-14px;width:11px;height:11px;background:center/contain no-repeat;opacity:0;animation:fabpetal 5.4s linear infinite}
+.live-fab .fp1{left:16%;background-image:url(img/petal/c0a.png);animation-delay:.4s}
+.live-fab .fp2{left:48%;background-image:url(img/petal/c2b.png);animation-delay:2.2s;width:9px;height:9px}
+.live-fab .fp3{left:72%;background-image:url(img/petal/p3.png);animation-delay:3.8s}
+@keyframes fabpetal{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:1}38%{opacity:1;transform:translate(-10px,48px) rotate(200deg)}48%{opacity:0;transform:translate(-14px,66px) rotate(260deg)}100%{opacity:0;transform:translate(-14px,66px) rotate(260deg)}}
+.live-fab .fab-sp{position:absolute;width:11px;height:11px;object-fit:contain;opacity:0;z-index:3;pointer-events:none;animation:fabtw 3.8s ease-in-out infinite}
+.live-fab .fab-sp1{top:-5px;right:2px}
+.live-fab .fab-sp2{bottom:-2px;left:-4px;animation-delay:1.9s;width:9px;height:9px}
+@keyframes fabtw{0%,55%,100%{opacity:0;transform:scale(.2) rotate(0)}70%{opacity:1;transform:scale(1.2) rotate(25deg)}85%{opacity:.9;transform:scale(.8) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.live-fab,.live-fab .fab-in::after,.live-fab .fp,.live-fab .fab-sp{animation:none}}

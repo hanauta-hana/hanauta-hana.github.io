@@ -3,7 +3,7 @@
 <head>
 <style>html.locked body>:not(#gate){visibility:hidden}</style>
 <script>/* 自動更新チェック: version.json と違えば読み込み直す */
-window.HANA_V="202612011220";
+window.HANA_V="202612011222";
 (function(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
 if(j&&j.v&&j.v!==window.HANA_V){var k="hana_vr";if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v);
 var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){location.replace(u.toString())};try{fetch(location.pathname,{cache:"reload"}).then(go,go)}catch(e){go()}}}).catch(function(){})}catch(e){}})();
@@ -31,7 +31,7 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
 <meta property="og:image" content="https://hanauta-hana.github.io/img/ogp.png">
 <meta property="og:url" content="https://hanauta-hana.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=202612011220"><link rel="stylesheet" href="room.css?v=202612011220">
+<link rel="stylesheet" href="style.css?v=202612011222"><link rel="stylesheet" href="room.css?v=202612011222">
 </head>
 <body>
 <div class="petals" id="petals" aria-hidden="true"></div>
@@ -96,7 +96,7 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
   <button class="btn big" type="button" id="rm-go-b2" style="display:none">お問い合わせをひらく</button>
   <button class="btn ghost x" type="button">とじる</button>
 </div></div>
-<a class="live-fab" id="live-fab" href="https://www.mirrativ.com/user/155617998" target="_blank" rel="noopener" aria-label="Mirrativで配信を見る"><img src="img/ico-sakura.png" alt=""><span>配信へ</span></a>
+<a class="live-fab" id="live-fab" href="https://www.mirrativ.com/user/155617998" target="_blank" rel="noopener" aria-label="Mirrativで配信を見る"><span class="fab-in" aria-hidden="true"><i class="fp fp1"></i><i class="fp fp2"></i><i class="fp fp3"></i></span><img class="fab-ic" src="img/ico-sakura.png" alt=""><span class="fab-tx">配信へ</span><img class="fab-sp fab-sp1" src="img/room-star.png" alt=""><img class="fab-sp fab-sp2" src="img/room-star.png" alt=""></a>
 <button class="rm-menubtn rm-menubtn-fix" id="rm-menubtn2" type="button" aria-label="メニュー"><i></i><i></i><i></i></button>
 <div id="rm-menu" class="rm-modal" role="dialog" aria-label="メニュー"><div class="rm-box">
   <h3>メニュー</h3>
@@ -257,12 +257,12 @@ var u=new URL(location.href);u.searchParams.set("r",j.v);var go=function(){locat
   <button class="tab" data-page="room"><i><b class="ti" style="background-image:url(img/ico-home.png)"></b></i><span>お部屋へもどる</span></button>
 </nav>
 
-<script src="config.js?v=202612011220"></script>
-<script src="gate.js?v=202612011220"></script>
-<script src="intro.js?v=202612011220"></script>
-<script src="api.js?v=202612011220"></script>
-<script src="app.js?v=202612011220"></script>
-<script src="room3d.js?v=202612011220"></script>
-<script src="room.js?v=202612011220"></script>
+<script src="config.js?v=202612011222"></script>
+<script src="gate.js?v=202612011222"></script>
+<script src="intro.js?v=202612011222"></script>
+<script src="api.js?v=202612011222"></script>
+<script src="app.js?v=202612011222"></script>
+<script src="room3d.js?v=202612011222"></script>
+<script src="room.js?v=202612011222"></script>
 </body>
 </html>
