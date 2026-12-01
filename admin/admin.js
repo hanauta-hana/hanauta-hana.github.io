@@ -163,29 +163,35 @@ PANELS.schedule=function(body){
 PANELS.news=function(body){
   var list=clone(cur.news||[]);
   body.appendChild(h('div',{class:'card'},h('h2',{text:'お知らせ'}),
-    h('p',{class:'note',text:'ホームに出る文章です。新しいものが上に出ます。長い文章でも、表示は自動で調整されるので大丈夫です(120文字まで)。'})));
+    h('p',{class:'note',text:'ホームに出る文章です。新しいものが上に出ます。直したいときは、各お知らせの「編集」を押してください。長い文章でも、表示は自動で調整されるので大丈夫です(120文字まで)。'})));
   var add=h('div',{class:'card'});
+  var editIdx=-1;
   var date=h('input',{type:'text',value:today(),maxlength:'12'});
   var text=h('textarea',{rows:'3',maxlength:'120',placeholder:'お知らせの文章(120文字まで)'});
-  add.appendChild(h('h3',{text:'新しく追加'}));
+  var ttl=h('h3',{text:'新しく追加'});add.appendChild(ttl);
   add.appendChild(h('label',{},'日付',date));
   add.appendChild(h('label',{},'文章',text));
   var box=h('div',{class:'card'});
-  add.appendChild(h('button',{class:'btn big',type:'button',text:'追加して保存',onclick:function(){
+  var sbtn=h('button',{class:'btn big',type:'button',text:'追加して保存',onclick:function(){
     if(!text.value.trim()){toast('文章を書いてね');return}
-    var next=[{date:date.value.trim()||today(),text:text.value.trim()}].concat(list).slice(0,20);
+    var item={date:date.value.trim()||today(),text:text.value.trim()};
+    var next=editIdx>=0?list.map(function(n,k){return k===editIdx?item:n}):[item].concat(list).slice(0,20);
     var btn=this;
-    save('news',next,btn).then(function(ok){if(ok){list=next;text.value='';draw()}});
-  }}));
+    save('news',next,btn).then(function(ok){if(ok){list=next;text.value='';date.value=today();editIdx=-1;ttl.textContent='新しく追加';sbtn.textContent='追加して保存';draw()}});
+  }});
+  add.appendChild(sbtn);
   body.appendChild(add); body.appendChild(box);
   function draw(){
     box.innerHTML=''; box.appendChild(h('h3',{text:'いま出ているお知らせ'}));
     if(!list.length) box.appendChild(h('p',{class:'note',text:'まだありません'}));
     list.forEach(function(n,i){
       box.appendChild(h('div',{class:'msg'},h('time',{text:n.date}),n.text,
-        h('div',{},h('button',{class:'btn small del',type:'button',text:'削除',onclick:function(){
+        h('div',{},h('button',{class:'btn small',type:'button',text:'編集',onclick:function(){
+          editIdx=i;date.value=n.date;text.value=n.text;ttl.textContent='お知らせを編集中';sbtn.textContent='直して保存';
+          add.scrollIntoView({behavior:'smooth',block:'start'});text.focus();
+        }}),h('button',{class:'btn small del',type:'button',text:'削除',onclick:function(){
           var next=list.slice(); next.splice(i,1);
-          save('news',next).then(function(ok){if(ok){list=next;draw()}});
+          save('news',next).then(function(ok){if(ok){list=next;if(editIdx>=0){editIdx=-1;text.value='';date.value=today();ttl.textContent='新しく追加';sbtn.textContent='追加して保存'}draw()}});
         }}))));
     });
   }
