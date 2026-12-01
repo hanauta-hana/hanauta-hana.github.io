@@ -273,7 +273,7 @@ body:not(.on-room) .live-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)
 @media (prefers-reduced-motion:reduce){.live-fab,.live-fab .fab-in::after,.live-fab .fp,.live-fab .fab-sp{animation:none}}
 
 /* ---- お部屋でもクレジットを見られるようにする(最下段の中央、ヒントの下) ---- */
-body.on-room footer.foot{visibility:visible;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 4px);z-index:7;padding:0}
+body.on-room footer.foot{visibility:visible;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) - 6px);z-index:7;padding:0}
 body.on-room footer.foot>p,body.on-room footer.foot .refresh-btn{display:none}
 body.on-room footer.foot .credit{margin:0;max-width:none;position:relative}
 body.on-room footer.foot .credit summary{color:#fff;text-shadow:0 1px 3px rgba(120,30,80,.6);font-size:11px;padding:3px 10px;background:none}
