@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /room-preview/
+
+Sitemap: https://hanauta-hana.github.io/sitemap.xml
