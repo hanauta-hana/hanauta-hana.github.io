@@ -274,6 +274,6 @@ body:not(.on-room) .live-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)
 
 /* ---- メニューの一番下に、さりげなくクレジット ---- */
 #rm-menu .menu-credit{margin:2px 0 0;max-width:none;align-self:stretch}
-#rm-menu .menu-credit summary{padding:4px 6px;font-size:11px;color:#b88aa0}
+#rm-menu .menu-credit summary{padding:4px 6px;font-size:11px;color:#b88aa0;display:flex;justify-content:center}
 #rm-menu .menu-credit dl{margin:4px 0 0;background:#fff7fb;border:1px solid #fcd5e3}
 #rm-menu .rm-box>*{flex:none}
