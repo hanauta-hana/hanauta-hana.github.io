@@ -191,4 +191,19 @@ if(hint){
     setTimeout(closeH,12000);
   }
 }
+
+/* 画面の一番上（ステータスバー側）の色を、お部屋の空に合わせる */
+(function(){
+  var sc=document.getElementById('rm-scene');if(!sc)return;
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function sync(){
+    var night=sc.classList.contains('night'),on=document.body.classList.contains('on-room');
+    var c=on?(night?'#6d4a97':'#9fd8f6'):'#f6a8c8';
+    if(meta)meta.setAttribute('content',c);
+    document.documentElement.style.backgroundColor=on?c:'';
+  }
+  new MutationObserver(sync).observe(sc,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+  sync();
+})();
 })();
