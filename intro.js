@@ -168,7 +168,7 @@ function start(){
   var sk=el.querySelector('.in-skip');
   setTimeout(function(){if(done||!sk)return;sk.textContent='タップしてはじめる';sk.className='in-skip in-go'},6900);
   /* 花びらが描画されてから幕を外す(途中の状態を見せない) */
-  requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){pre.remove()},200)})});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){pre.remove();root.classList.remove('in-pre')},200)})});
   }
 }
 if(root.classList.contains('locked'))window.addEventListener('hana-unlock',start,{once:true});
