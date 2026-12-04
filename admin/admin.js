@@ -334,6 +334,105 @@ function imagePanel(title,note,key,opt){
 PANELS.outfits=imagePanel('立ち絵・衣装','プロフィールで着せかえできる立ち絵です(最大6枚)。背景が透明の画像がきれいです。','outfits',{max:6,side:1400,label:true});
 PANELS.gallery=imagePanel('ひとこま写真','「配信のひとこま」に出る写真です(最大8枚)。','gallery',{max:8,side:1000,label:false});
 
+
+/* お返事画像(匿名メッセージ+はなの返事をカードにして、保存・共有) */
+var NG_HEAD='、。，．！？!?）」』”’…ー〜～ぁぃぅぇぉっゃゅょゎ';
+function wrapJp(x,text,maxW){
+  var out=[];
+  String(text||'').split('\n').forEach(function(para){
+    var line='';
+    for(var i=0;i<para.length;i++){
+      var ch=para[i];
+      if(line&&x.measureText(line+ch).width>maxW&&NG_HEAD.indexOf(ch)<0){
+        var cut=-1,k;
+        for(k=line.length-1;k>=Math.max(0,line.length-9);k--){ if('、。，．！？!? 　…'.indexOf(line[k])>=0){cut=k+1;break} }
+        if(cut>0&&cut<line.length){out.push(line.slice(0,cut));line=line.slice(cut)}
+        else{out.push(line);line=''}
+      }
+      line+=ch;
+    }
+    out.push(line);
+  });
+  /* 最後の行が1〜2文字だけにならないよう、前の行から少し持ってくる */
+  var n=out.length;
+  if(n>1&&out[n-1].length<=2&&out[n-2].length>5){
+    var prev=out[n-2],take=3,t=prev.slice(-take);
+    while(take<6&&NG_HEAD.indexOf(t[0])>=0){take++;t=prev.slice(-take)}
+    out[n-2]=prev.slice(0,-take);out[n-1]=t+out[n-1];
+  }
+  return out;
+}
+function rrect(x,px,py,w,hh,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+hh,r);x.arcTo(px+w,py+hh,px,py+hh,r);x.arcTo(px,py+hh,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()}
+var ICON=null;
+function loadIcon(){return new Promise(function(ok){if(ICON)return ok(ICON);var i=new Image();i.onload=function(){ICON=i;ok(i)};i.onerror=function(){ok(null)};i.src='../img/icon-192.png'})}
+function makeCard(body,reply){
+  var F="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif";
+  return Promise.all([loadIcon(),document.fonts&&document.fonts.load?document.fonts.load('700 46px "Zen Maru Gothic"'):0,document.fonts&&document.fonts.load?document.fonts.load('700 28px "Mochiy Pop One"'):0]).then(function(res){
+    var icon=res[0],W=1200,P=70,cv=document.createElement('canvas'),x=cv.getContext('2d');
+    x.font='700 46px '+F; var qL=wrapJp(x,body,W-P*2-100);
+    x.font='700 44px '+F; var rL=reply?wrapJp(x,reply,W-P*2-260):[];
+    var qh=qL.length*74+56, rh=reply?Math.max(160,rL.length*70+80):0;
+    var H=140+qh+(reply?rh+50:0)+120;
+    cv.width=W; cv.height=H;
+    var g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#FFE9F2'); g.addColorStop(1,'#F6B3CF'); x.fillStyle=g; x.fillRect(0,0,W,H);
+    x.fillStyle='rgba(255,255,255,.55)'; for(var yy=16;yy<H;yy+=32) for(var xx=16+(yy/32%2)*16;xx<W;xx+=32){x.beginPath();x.arc(xx,yy,2.4,0,7);x.fill()}
+    /* ラベル */
+    x.font='700 34px '+F; var lab='匿名メッセージ', lw=x.measureText(lab).width+64;
+    rrect(x,P,50,lw,64,32); x.fillStyle='#E486AE'; x.fill();
+    x.fillStyle='#fff'; x.textBaseline='middle'; x.fillText(lab,P+32,83);
+    /* 質問の吹き出し */
+    var qy=140; rrect(x,P,qy+6,W-P*2,qh,40); x.fillStyle='rgba(228,134,174,.35)'; x.fill();
+    rrect(x,P,qy,W-P*2,qh,40); x.fillStyle='#fff'; x.fill();
+    x.font='700 46px '+F; x.fillStyle='#6b4a5a'; x.textBaseline='alphabetic';
+    qL.forEach(function(l,i){x.fillText(l,P+50,qy+75+i*74)});
+    var y=qy+qh;
+    if(reply){
+      y+=50;
+      var ax=P+80, ay=y+rh/2-10;
+      x.save(); x.beginPath(); x.arc(ax,ay,64,0,7); x.closePath(); x.fillStyle='#fff'; x.fill(); x.clip();
+      if(icon) x.drawImage(icon,ax-64,ay-64,128,128);
+      x.restore(); x.lineWidth=6; x.strokeStyle='#fff'; x.beginPath(); x.arc(ax,ay,64,0,7); x.stroke();
+      x.font='700 30px '+F; x.fillStyle='#b05580'; x.textAlign='center'; x.fillText('はな',ax,ay+104); x.textAlign='left';
+      var bx=P+180, bw=W-P-bx;
+      rrect(x,bx,y,bw,rh,40); x.fillStyle='#EE93B8'; x.fill();
+      x.beginPath(); x.moveTo(bx+2,y+rh/2-16); x.lineTo(bx-26,y+rh/2-4); x.lineTo(bx+2,y+rh/2+14); x.closePath(); x.fill();
+      x.font='700 44px '+F; x.fillStyle='#fff';
+      var off=Math.max(0,(rh-rL.length*70)/2)+50; rL.forEach(function(l,i){x.fillText(l,bx+50,y+off-8+i*70)});
+      y+=rh;
+    }
+    x.font='700 30px '+F; x.textAlign='right'; x.fillStyle='rgba(107,74,90,.7)';
+    x.fillText('花詩 はな ♡ hanauta-hana.github.io',W-P,H-44); x.textAlign='left';
+    return new Promise(function(ok){cv.toBlob(function(b){ok(b)},'image/png')});
+  });
+}
+function replyBox(body){
+  var wrap=h('div',{class:'rbox'});
+  var ta=h('textarea',{rows:'2',maxlength:'120',placeholder:'はなのお返事(空でもOK・120字まで)'});
+  var out=h('div'); var blob=null, url=null;
+  var make=h('button',{type:'button',class:'btn small',text:'お返事画像をつくる',onclick:function(){
+    make.disabled=true;
+    makeCard(String(body||'').trim(),ta.value.trim()).then(function(b){
+      blob=b; if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(b);
+      out.innerHTML=''; var img=h('img',{src:url,alt:'お返事の画像',class:'rimg'}); out.appendChild(img);
+      var bar=h('div',{class:'rbar'});
+      bar.appendChild(h('button',{type:'button',class:'btn small mint',text:'保存する',onclick:function(){
+        var a=document.createElement('a'); a.href=url; a.download='hana-reply.png'; document.body.appendChild(a); a.click(); a.remove();
+      }}));
+      bar.appendChild(h('button',{type:'button',class:'btn small',text:'𝕏 で共有する',onclick:function(){
+        var file=new File([blob],'hana-reply.png',{type:'image/png'});
+        var txt='匿名メッセージありがとう！\\n'+(location.origin+'/');
+        if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],text:txt}).catch(function(){});return}
+        var a=document.createElement('a'); a.href=url; a.download='hana-reply.png'; document.body.appendChild(a); a.click(); a.remove();
+        window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(txt),'_blank','noopener');
+        toast('画像を保存しました。Xの投稿に添付してください');
+      }}));
+      out.appendChild(bar);
+    }).catch(function(){toast('画像をつくれませんでした')}).then(function(){make.disabled=false});
+  }});
+  wrap.appendChild(ta); wrap.appendChild(make); wrap.appendChild(out);
+  return wrap;
+}
+
 /* 届いたメッセージ */
 PANELS.inbox=function(body){
   var mode='msg';
@@ -356,10 +455,7 @@ PANELS.inbox=function(body){
           var row=h('div',{class:'msg'},h('time',{text:fmt(r.created_at)}),r.body,
             h('div',{class:'m',text:r.read_ok?'紹介してもOK':'紹介しないでほしい'}));
           if(r.read_ok){
-            var body=String(r.body||'').replace(/\s+/g,' ').trim(); if(body.length>110) body=body.slice(0,110)+'…';
-            var txt='匿名メッセージが届きました💌\n\n「'+body+'」\n\nありがとう🌸\n'+(location.origin+'/');
-            row.appendChild(h('div',{},h('a',{class:'btn small',target:'_blank',rel:'noopener',
-              href:'https://twitter.com/intent/tweet?text='+encodeURIComponent(txt),text:'𝕏 でポストする'})));
+            row.appendChild(replyBox(r.body));
           }
           list.appendChild(row);
         }

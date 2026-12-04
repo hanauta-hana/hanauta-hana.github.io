@@ -64,3 +64,5 @@ label small{font-weight:400;color:var(--ink-soft)}
 .foot-refresh{padding:18px 16px calc(28px + env(safe-area-inset-bottom));text-align:center}
 .refresh-btn{display:inline-block;min-height:44px;padding:0 24px;border-radius:999px;border:2px solid #fff;background:rgba(255,255,255,.85);color:#c2578a;font:inherit;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(228,134,174,.25);cursor:pointer}
 .refresh-btn:active{transform:scale(.96)}
+
+.rbox{margin-top:8px}.rbox textarea{margin-bottom:6px}.rimg{display:block;width:100%;border-radius:14px;margin-top:10px;border:2px solid #fff;box-shadow:0 4px 12px rgba(228,134,174,.25)}.rbar{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
