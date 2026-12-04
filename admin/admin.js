@@ -39,6 +39,25 @@ function save(key,value,btn){
   }).then(function(ok){ if(btn) btn.disabled=false; return ok; });
 }
 
+/* ---------- 未対応メッセージの件数(この端末に記録) ---------- */
+var DONE_KEY='hana_msg_done', inboxRows={m:null,c:null};
+function doneSet(){try{return JSON.parse(localStorage.getItem(DONE_KEY)||'{}')||{}}catch(e){return {}}}
+function isDone(k){return !!doneSet()[k]}
+function setDone(k,v){var d=doneSet(); if(v) d[k]=1; else delete d[k]; try{localStorage.setItem(DONE_KEY,JSON.stringify(d))}catch(e){} refreshBadge()}
+function pendingCount(t){return (inboxRows[t]||[]).filter(function(r){return !isDone(t+r.id)}).length}
+function refreshBadge(){
+  var tile=document.querySelector('.tile[data-panel="inbox"]'); if(!tile) return;
+  var n=pendingCount('m')+pendingCount('c'), b=tile.querySelector('.bdg');
+  if(!n){ if(b) b.remove(); return; }
+  if(!b){ b=document.createElement('span'); b.className='bdg'; tile.appendChild(b); }
+  b.textContent=n>99?'99+':String(n);
+}
+function loadInboxBadge(){
+  if(!pass) return;
+  API.listMessages(pass).then(function(r){inboxRows.m=r||[];refreshBadge()}).catch(function(){});
+  API.listContacts(pass).then(function(r){inboxRows.c=r||[];refreshBadge()}).catch(function(){});
+}
+
 /* ---------- 画面の切り替え ---------- */
 function show(which){
   ['login','menu','panel'].forEach(function(id){$('#'+id).hidden=(id!==which)});
@@ -49,7 +68,7 @@ function openPanel(name){
   PANELS[name](body);
   show('panel');
 }
-$('#back').addEventListener('click',function(){show('menu')});
+$('#back').addEventListener('click',function(){show('menu');loadInboxBadge()});
 document.querySelectorAll('.tile').forEach(function(t){
   t.addEventListener('click',function(){openPanel(t.dataset.panel)});
 });
@@ -58,7 +77,7 @@ document.querySelectorAll('.tile').forEach(function(t){
 if(!API.live){$('#demo-note').hidden=false;$('#demo-pass').textContent=API.demoPass}
 function enter(p){
   pass=p;
-  return API.getSettings().then(function(s){cur=s;show('menu')});
+  return API.getSettings().then(function(s){cur=s;show('menu');loadInboxBadge()});
 }
 $('#login-form').addEventListener('submit',function(e){
   e.preventDefault();
@@ -405,7 +424,7 @@ function makeCard(body,reply){
     return new Promise(function(ok){cv.toBlob(function(b){ok(b)},'image/png')});
   });
 }
-function replyBox(body){
+function replyBox(body,onUsed){
   var wrap=h('div',{class:'rbox'});
   var ta=h('textarea',{rows:'2',maxlength:'120',placeholder:'はなのお返事(空でもOK・120字まで)'});
   var out=h('div'); var blob=null, url=null;
@@ -417,8 +436,10 @@ function replyBox(body){
       var bar=h('div',{class:'rbar'});
       bar.appendChild(h('button',{type:'button',class:'btn small mint',text:'保存する',onclick:function(){
         var a=document.createElement('a'); a.href=url; a.download='hana-reply.png'; document.body.appendChild(a); a.click(); a.remove();
+        if(onUsed) onUsed();
       }}));
       bar.appendChild(h('button',{type:'button',class:'btn small',text:'𝕏 で共有する',onclick:function(){
+        if(onUsed) onUsed();
         var file=new File([blob],'hana-reply.png',{type:'image/png'});
         var txt='匿名メッセージありがとう！\n'+(location.origin+'/');
         function viaX(){
@@ -447,26 +468,44 @@ PANELS.inbox=function(body){
   var list=h('div');
   card.appendChild(tabs); card.appendChild(list); body.appendChild(card);
   function fmt(t){try{var d=new Date(t);return d.toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})}catch(e){return ''}}
-  function draw(){
+  function drawTabs(){
     tabs.innerHTML='';
-    [['msg','匿名メッセージ'],['contact','お問い合わせ']].forEach(function(x){
-      tabs.appendChild(h('button',{type:'button',class:mode===x[0]?'on':'',text:x[1],onclick:function(){mode=x[0];draw()}}));
+    [['msg','匿名メッセージ','m'],['contact','お問い合わせ','c']].forEach(function(x){
+      var n=pendingCount(x[2]);
+      var bt=h('button',{type:'button',class:mode===x[0]?'on':'',onclick:function(){mode=x[0];draw()}},x[1]);
+      if(n) bt.appendChild(h('span',{class:'n',text:String(n)}));
+      tabs.appendChild(bt);
     });
+  }
+  function doneBtn(key,row){
+    var bt=h('button',{type:'button',class:'btn small ghost'});
+    function paint(){var d=isDone(key); bt.textContent=d?'未対応にもどす':'対応済みにする✓'; row.classList.toggle('done',d); row.classList.toggle('todo',!d); var st=row.querySelector('.st'); if(st) st.textContent=d?'対応済み':'未対応';}
+    bt.addEventListener('click',function(){setDone(key,!isDone(key)); paint(); drawTabs();});
+    paint(); return {bt:bt,paint:paint};
+  }
+  function draw(){
+    drawTabs();
     list.innerHTML='読み込み中…';
+    var t=mode==='msg'?'m':'c';
     (mode==='msg'?API.listMessages(pass):API.listContacts(pass)).then(function(rows){
+      inboxRows[t]=rows||[]; refreshBadge(); drawTabs();
       list.innerHTML='';
       if(!rows||!rows.length){list.appendChild(h('p',{class:'note',text:'まだ届いていません'}));return}
       rows.forEach(function(r){
+        var key=t+r.id, row, d;
         if(mode==='msg'){
-          var row=h('div',{class:'msg'},h('time',{text:fmt(r.created_at)}),r.body,
+          row=h('div',{class:'msg'},h('time',{text:fmt(r.created_at)}),h('span',{class:'st'}),r.body,
             h('div',{class:'m',text:r.read_ok?'紹介してもOK':'紹介しないでほしい'}));
-          if(r.read_ok){
-            row.appendChild(replyBox(r.body));
-          }
-          list.appendChild(row);
+          d=doneBtn(key,row);
+          if(r.read_ok){ row.appendChild(replyBox(r.body,function(){ if(!isDone(key)){setDone(key,true); d.paint(); drawTabs();} })); }
+        } else {
+          row=h('div',{class:'msg'},h('time',{text:fmt(r.created_at)}),h('span',{class:'st'}),
+            h('div',{class:'m',text:r.kind+' ／ '+r.name+' ／ 返信先: '+r.reply_to}),r.body);
+          d=doneBtn(key,row);
         }
-        else list.appendChild(h('div',{class:'msg'},h('time',{text:fmt(r.created_at)}),
-          h('div',{class:'m',text:r.kind+' ／ '+r.name+' ／ 返信先: '+r.reply_to}),r.body));
+        row.appendChild(h('div',{class:'rbar'},d.bt));
+        d.paint();
+        list.appendChild(row);
       });
     }).catch(function(){list.innerHTML='';list.appendChild(h('p',{class:'note',text:'読み込めませんでした'}))});
   }
