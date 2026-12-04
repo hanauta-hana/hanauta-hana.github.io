@@ -428,10 +428,10 @@ function replyBox(body,onUsed){
   var wrap=h('div',{class:'rbox'});
   var ta=h('textarea',{rows:'2',maxlength:'120',placeholder:'はなのお返事(空でもOK・120字まで)'});
   var out=h('div'); var blob=null, url=null;
-  var make=h('button',{type:'button',class:'btn small',text:'お返事画像をつくる',onclick:function(){
+  var gen=function(){
     make.disabled=true;
     makeCard(String(body||'').trim(),ta.value.trim()).then(function(b){
-      blob=b; if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(b);
+      blob=b; make.textContent='画像を更新する'; if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(b);
       out.innerHTML=''; var img=h('img',{src:url,alt:'お返事の画像',class:'rimg'}); out.appendChild(img);
       var bar=h('div',{class:'rbar'});
       bar.appendChild(h('button',{type:'button',class:'btn small mint',text:'保存する',onclick:function(){
@@ -455,7 +455,10 @@ function replyBox(body,onUsed){
       }}));
       out.appendChild(bar);
     }).catch(function(){toast('画像をつくれませんでした')}).then(function(){make.disabled=false});
-  }});
+  };
+  var make=h('button',{type:'button',class:'btn small',text:'お返事画像をつくる',onclick:gen});
+  var tm=null;
+  ta.addEventListener('input',function(){ if(!blob) return; clearTimeout(tm); tm=setTimeout(gen,500); });
   wrap.appendChild(ta); wrap.appendChild(make); wrap.appendChild(out);
   return wrap;
 }
