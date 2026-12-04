@@ -420,11 +420,17 @@ function replyBox(body){
       }}));
       bar.appendChild(h('button',{type:'button',class:'btn small',text:'𝕏 で共有する',onclick:function(){
         var file=new File([blob],'hana-reply.png',{type:'image/png'});
-        var txt='匿名メッセージありがとう！\\n'+(location.origin+'/');
-        if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],text:txt}).catch(function(){});return}
-        var a=document.createElement('a'); a.href=url; a.download='hana-reply.png'; document.body.appendChild(a); a.click(); a.remove();
-        window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(txt),'_blank','noopener');
-        toast('画像を保存しました。Xの投稿に添付してください');
+        var txt='匿名メッセージありがとう！\n'+(location.origin+'/');
+        function viaX(){
+          var d=document.createElement('a'); d.href=url; d.download='hana-reply.png'; document.body.appendChild(d); d.click(); d.remove();
+          var a=document.createElement('a'); a.href='https://x.com/intent/post?text='+encodeURIComponent(txt); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
+          toast('画像を保存しました。Xの投稿に添付してください');
+        }
+        if(navigator.canShare&&navigator.canShare({files:[file]})){
+          navigator.share({files:[file],text:txt}).catch(function(e){ if(!e||e.name!=='AbortError') viaX(); });
+          return;
+        }
+        viaX();
       }}));
       out.appendChild(bar);
     }).catch(function(){toast('画像をつくれませんでした')}).then(function(){make.disabled=false});
