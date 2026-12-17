@@ -221,10 +221,12 @@ renderStamps();
 /* ---------- コンプリート証明カード(画像) ---------- */
 (function(){
   var out=document.getElementById('cert-out'); if(!out) return;
-  var img=document.getElementById('cert-img'), blob=null, url=null;
+  var img=document.getElementById('cert-img'), blob=null, url=null, nameEl=document.getElementById('cert-name'), lastStage=10;
+  try{ if(nameEl) nameEl.value=localStorage.getItem('hana_cert_name')||''; }catch(e){}
   function load(src){return new Promise(function(res){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
   function rr(x,c,px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()}
   function make(stage){
+    var nm=String((nameEl&&nameEl.value)||'').trim().slice(0,10);
     var st=store.get('hana_stamps',{count:0,days:[]}), days=st.days||[];
     var n=stage===30?30:10;
     var start=days[0], done=days[n-1];
@@ -242,24 +244,29 @@ renderStamps();
       x.textAlign='center'; x.textBaseline='middle';
       x.fillStyle='#E486AE'; x.font='700 50px '+FF; x.fillText(title,W/2,205);
       x.fillStyle='#9A6B80'; x.font='500 36px '+FF; x.fillText(sub,W/2,270);
+      if(nm){ x.fillStyle='#6B4455'; x.font='700 40px '+FF; x.fillText(nm+' さん',W/2,568); }
       if(ic){ x.save(); x.beginPath(); x.arc(W/2,420,105,0,7); x.clip(); x.drawImage(ic,W/2-105,315,210,210); x.restore(); x.lineWidth=8; x.strokeStyle='#F4B6CE'; x.beginPath(); x.arc(W/2,420,105,0,7); x.stroke(); }
-      x.fillStyle='#E486AE'; x.font='700 190px '+FF; x.fillText(n+'/'+n,W/2,640);
-      x.fillStyle='#9A6B80'; x.font='700 40px '+FF; x.fillText('COMPLETE!',W/2,745);
-      rr(x,0,170,805,W-340,160,36); x.fillStyle='#FFF1F6'; x.fill();
-      x.fillStyle='#9A6B80'; x.font='500 36px '+FF; x.textAlign='left'; x.fillText('開始日',230,860); x.fillText('達成日',230,930);
-      x.textAlign='right'; x.fillStyle='#6B4455'; x.font='700 44px '+FF; x.fillText(fmtDay(start),W-230,860); x.fillText(fmtDay(done),W-230,930);
-      x.textAlign='center'; x.fillStyle='#6B4455'; x.font='700 42px '+FF; x.fillText(note[0],W/2,1035); x.fillText(note[1],W/2,1095);
-      for(var i=0;i<5;i++){ var si=r[2+i]; if(si){ x.save(); x.translate(W/2+(i-2)*110,1175); x.rotate([-.2,.14,-.08,.24,-.15][i]); x.drawImage(si,-36,-36,72,72); x.restore(); } }
+      x.fillStyle='#E486AE'; x.font='700 170px '+FF; x.fillText(n+'/'+n,W/2,695);
+      x.fillStyle='#9A6B80'; x.font='700 40px '+FF; x.fillText('COMPLETE!',W/2,785);
+      rr(x,0,170,825,W-340,160,36); x.fillStyle='#FFF1F6'; x.fill();
+      x.fillStyle='#9A6B80'; x.font='500 36px '+FF; x.textAlign='left'; x.fillText('開始日',230,880); x.fillText('達成日',230,950);
+      x.textAlign='right'; x.fillStyle='#6B4455'; x.font='700 44px '+FF; x.fillText(fmtDay(start),W-230,880); x.fillText(fmtDay(done),W-230,950);
+      x.textAlign='center'; x.fillStyle='#6B4455'; x.font='700 42px '+FF; x.fillText(note[0],W/2,1050); x.fillText(note[1],W/2,1110);
+      for(var i=0;i<5;i++){ var si=r[2+i]; if(si){ x.save(); x.translate(W/2+(i-2)*110,1188); x.rotate([-.2,.14,-.08,.24,-.15][i]); x.drawImage(si,-36,-36,72,72); x.restore(); } }
       x.fillStyle='#B98AA0'; x.font='500 28px '+FF; x.fillStyle='#fff'; x.fillText('hanauta-hana.github.io',W/2,1310);
       return new Promise(function(res,rej){cv.toBlob(function(b){b?res(b):rej(new Error('blob'))},'image/png')});
     });
   }
   function show(stage){
+    lastStage=stage;
+    try{ if(nameEl) localStorage.setItem('hana_cert_name',nameEl.value.trim().slice(0,10)); }catch(e){}
     make(stage).then(function(b){
       blob=b; if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(b); img.src=url; out.hidden=false;
       out.scrollIntoView({behavior:'smooth',block:'center'});
     }).catch(function(){alert('画像をつくれませんでした')});
   }
+  var tm=null;
+  if(nameEl) nameEl.addEventListener('input',function(){ if(out.hidden) return; clearTimeout(tm); tm=setTimeout(function(){ show(lastStage); },500); });
   function dl(){var a=document.createElement('a'); a.href=url; a.download='hana-complete.png'; document.body.appendChild(a); a.click(); a.remove()}
   [['cert10',10],['cert30',30]].forEach(function(p){var b=document.getElementById(p[0]); if(b) b.addEventListener('click',function(){show(p[1])})});
   document.getElementById('cert-save').addEventListener('click',function(){if(blob) dl()});

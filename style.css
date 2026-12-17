@@ -471,3 +471,5 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:0;z-index:-1;
 .cert-out img{display:block;width:100%;border-radius:18px;border:3px solid #fff;box-shadow:0 6px 18px rgba(228,134,174,.3)}
 .cert-bar{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
 .cert-bar .btn{margin:0}
+.cert-name{display:grid;gap:6px;text-align:left;font-weight:700;font-size:13px;color:var(--pink-deep);margin-bottom:10px}
+.cert-name input{font:inherit;font-weight:500;border:2px solid var(--sakura);border-radius:14px;padding:10px 12px;background:#fff;color:var(--ink,#6B4455)}
