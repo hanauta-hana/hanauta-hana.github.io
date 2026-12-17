@@ -287,10 +287,13 @@ PANELS.omikuji=function(body){
 PANELS.reward=function(body){
   var p=clone(cur.home||{});
   var card=h('div',{class:'card'},h('h2',{text:'スタンプのごほうび'}),
-    h('p',{class:'note',text:'スタンプが10個たまったときに出る言葉です。Enterで改行した場所で、そのまま改行されます。'}));
+    h('p',{class:'note',text:'スタンプがたまったときに出る言葉です。Enterで改行した場所で、そのまま改行されます。'}));
   var t=h('textarea',{rows:'4',maxlength:'120'}); t.value=p.reward||'';
   t.addEventListener('input',function(){p.reward=t.value});
-  card.appendChild(h('label',{},'ごほうびの言葉',t));
+  card.appendChild(h('label',{},'10個たまったときの言葉',t));
+  var t30=h('textarea',{rows:'4',maxlength:'120'}); t30.value=p.reward30||'30個コンプリート！\nこの画面を配信ではなに見せてね。\nチェキをプレゼントするよ'; p.reward30=t30.value;
+  t30.addEventListener('input',function(){p.reward30=t30.value});
+  card.appendChild(h('label',{},'30個たまったときの言葉(チェキ)',t30));
   card.appendChild(h('button',{class:'btn big',type:'button',text:'保存する',onclick:function(){
     if(!String(p.reward||'').trim()){toast('言葉を書いてね');return}
     save('home',p,this)}}));

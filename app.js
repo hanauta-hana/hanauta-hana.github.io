@@ -180,6 +180,8 @@ function renderHome(S){
   }
   var rw=document.getElementById('reward-text');
   if(rw&&hm.reward){ rw.textContent=''; String(hm.reward).split('\n').forEach(function(t,i){ if(i) rw.appendChild(document.createElement('br')); rw.appendChild(document.createTextNode(t)); }); }
+  var rw3=document.getElementById('reward30-text');
+  if(rw3&&hm.reward30){ rw3.textContent=''; String(hm.reward30).split('\n').forEach(function(t,i){ if(i) rw3.appendChild(document.createElement('br')); rw3.appendChild(document.createTextNode(t)); }); }
   if(s&&hm.sub){ s.textContent=''; String(hm.sub).split('\n').forEach(function(t,i){ if(i) s.appendChild(document.createElement('br')); s.appendChild(document.createTextNode(t)); }); }
 }
 var OMI=null;
@@ -197,22 +199,79 @@ $$('.seg-btn').forEach(function(b){
 });
 
 /* ---------- スタンプカード ---------- */
-var STAMPS=10;
+var STAMPS=30, STAGE1=10;   // 10こで証明カード、30こでチェキのごほうび
 var STAMP_IMG=['stamp-f-pink.png','stamp-tree.png','stamp-f-yellow.png','ico-sakura.png','stamp-f-sky.png','ribbon.png','stamp-f-purple.png','stamp-f-white.png','stamp-f-blue.png','chibi.png'];
+function fmtDay(d){return d?String(d).replace(/-/g,'.'):'----.--.--'}
 function renderStamps(){
   var st=store.get('hana_stamps',{count:0,days:[]});
   var h='';
   for(var i=0;i<STAMPS;i++){
-    var on=i<st.count, goal=(i===STAMPS-1);
-    h+='<div class="stamp'+(on?' on':'')+(goal?' goal':'')+'">'+(on?'<img src="img/'+STAMP_IMG[i]+'" alt="" style="transform:rotate('+(goal?0:[-12,8,-5,14,-9,6,-15,10,-3][i%9])+'deg)">':(goal?'<span class="gq">♡</span>':(i+1)))+'</div>';
+    var on=i<st.count, goal=(i===STAGE1-1||i===STAMPS-1), big=(i%10===9);
+    h+='<div class="stamp'+(on?' on':'')+(goal?' goal':'')+'">'+(on?'<img src="img/'+(big?STAMP_IMG[9]:STAMP_IMG[i%9])+'" alt="" style="transform:rotate('+(goal?0:[-12,8,-5,14,-9,6,-15,10,-3][i%9])+'deg)">':(goal?'<span class="gq">♡</span>':(i+1)))+'</div>';
   }
   $('#stamp-card').innerHTML=h;
   $('#stamp-count').textContent=st.count>=STAMPS?'スタンプ '+STAMPS+'/'+STAMPS+' コンプリート！':'いま '+st.count+' / '+STAMPS+' こ';
-  $('#stamp-reward').hidden=st.count<STAMPS;
+  $('#stamp-reward').hidden=st.count<STAGE1;
+  var r30=document.getElementById('stamp-reward30'); if(r30) r30.hidden=st.count<STAMPS;
   var ss=document.getElementById('stamp-share');
-  if(ss) ss.href='https://twitter.com/intent/tweet?text='+encodeURIComponent('はなのスタンプカードを'+STAMPS+'個コンプリートしました🌸\n'+(location.origin+location.pathname));
+  if(ss) ss.href='https://twitter.com/intent/tweet?text='+encodeURIComponent('はなのスタンプカードを'+STAGE1+'個コンプリートしました🌸\n'+(location.origin+location.pathname));
 }
 renderStamps();
+
+/* ---------- コンプリート証明カード(画像) ---------- */
+(function(){
+  var out=document.getElementById('cert-out'); if(!out) return;
+  var img=document.getElementById('cert-img'), blob=null, url=null;
+  function load(src){return new Promise(function(res){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
+  function rr(x,c,px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()}
+  function make(stage){
+    var st=store.get('hana_stamps',{count:0,days:[]}), days=st.days||[];
+    var n=stage===30?30:10;
+    var start=days[0], done=days[n-1];
+    var title=n===30?'30日コンプリート証明':'スタンプコンプリート証明';
+    var sub=n===30?'チェキのごほうびカード':'花詩 はな スタンプカード';
+    var note=n===30?['この画面を配信で','はなに見せてね']:['いつも遊びにきてくれて','ありがとう！'];
+    var FF='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif';
+    var ready=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('700 40px "Zen Maru Gothic"'),document.fonts.load('500 40px "Zen Maru Gothic"')]).catch(function(){}):Promise.resolve();
+    return Promise.all([ready,load('img/icon-192.png')].concat([0,1,2,3,4].map(function(i){return load('img/'+STAMP_IMG[i])}))).then(function(r){
+      var ic=r[1], W=1080, H=1350, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var x=cv.getContext('2d');
+      var g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#FDE4EE'); g.addColorStop(1,'#F8C6DA'); x.fillStyle=g; x.fillRect(0,0,W,H);
+      x.fillStyle='rgba(255,255,255,.55)'; for(var yy=30;yy<H;yy+=60) for(var xx=(yy/60%2?30:60);xx<W;xx+=60){x.beginPath();x.arc(xx,yy,4,0,7);x.fill()}
+      x.save(); x.shadowColor='rgba(228,134,174,.35)'; x.shadowBlur=40; x.shadowOffsetY=12; rr(x,0,70,90,W-140,H-180,56); x.fillStyle='#fff'; x.fill(); x.restore();
+      x.lineWidth=6; x.strokeStyle='#F4B6CE'; x.setLineDash([2,16]); x.lineCap='round'; rr(x,0,100,120,W-200,H-240,40); x.stroke(); x.setLineDash([]);
+      x.textAlign='center'; x.textBaseline='middle';
+      x.fillStyle='#E486AE'; x.font='700 50px '+FF; x.fillText(title,W/2,205);
+      x.fillStyle='#9A6B80'; x.font='500 36px '+FF; x.fillText(sub,W/2,270);
+      if(ic){ x.save(); x.beginPath(); x.arc(W/2,420,105,0,7); x.clip(); x.drawImage(ic,W/2-105,315,210,210); x.restore(); x.lineWidth=8; x.strokeStyle='#F4B6CE'; x.beginPath(); x.arc(W/2,420,105,0,7); x.stroke(); }
+      x.fillStyle='#E486AE'; x.font='700 190px '+FF; x.fillText(n+'/'+n,W/2,640);
+      x.fillStyle='#9A6B80'; x.font='700 40px '+FF; x.fillText('COMPLETE!',W/2,745);
+      rr(x,0,170,805,W-340,160,36); x.fillStyle='#FFF1F6'; x.fill();
+      x.fillStyle='#9A6B80'; x.font='500 36px '+FF; x.textAlign='left'; x.fillText('開始日',230,860); x.fillText('達成日',230,930);
+      x.textAlign='right'; x.fillStyle='#6B4455'; x.font='700 44px '+FF; x.fillText(fmtDay(start),W-230,860); x.fillText(fmtDay(done),W-230,930);
+      x.textAlign='center'; x.fillStyle='#6B4455'; x.font='700 42px '+FF; x.fillText(note[0],W/2,1035); x.fillText(note[1],W/2,1095);
+      for(var i=0;i<5;i++){ var si=r[2+i]; if(si){ x.save(); x.translate(W/2+(i-2)*110,1175); x.rotate([-.2,.14,-.08,.24,-.15][i]); x.drawImage(si,-36,-36,72,72); x.restore(); } }
+      x.fillStyle='#B98AA0'; x.font='500 28px '+FF; x.fillStyle='#fff'; x.fillText('hanauta-hana.github.io',W/2,1310);
+      return new Promise(function(res,rej){cv.toBlob(function(b){b?res(b):rej(new Error('blob'))},'image/png')});
+    });
+  }
+  function show(stage){
+    make(stage).then(function(b){
+      blob=b; if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(b); img.src=url; out.hidden=false;
+      out.scrollIntoView({behavior:'smooth',block:'center'});
+    }).catch(function(){alert('画像をつくれませんでした')});
+  }
+  function dl(){var a=document.createElement('a'); a.href=url; a.download='hana-complete.png'; document.body.appendChild(a); a.click(); a.remove()}
+  [['cert10',10],['cert30',30]].forEach(function(p){var b=document.getElementById(p[0]); if(b) b.addEventListener('click',function(){show(p[1])})});
+  document.getElementById('cert-save').addEventListener('click',function(){if(blob) dl()});
+  document.getElementById('cert-share').addEventListener('click',function(){
+    if(!blob) return;
+    var file=new File([blob],'hana-complete.png',{type:'image/png'});
+    var txt='はなのスタンプカードをコンプリートしました🌸\n'+(location.origin+location.pathname);
+    function viaX(){ dl(); var a=document.createElement('a'); a.href='https://x.com/intent/post?text='+encodeURIComponent(txt); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+    if(navigator.canShare&&navigator.canShare({files:[file]})){ navigator.share({files:[file],text:txt}).catch(function(e){ if(!e||e.name!=='AbortError') viaX(); }); return; }
+    viaX();
+  });
+})();
 
 /* ---------- おみくじ(1日1回) ---------- */
 (function(){
